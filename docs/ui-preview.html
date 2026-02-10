@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Manager // Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-tertiary: #1a1a25;
+      --bg-glass: rgba(20, 20, 30, 0.7);
+      --border-color: rgba(0, 255, 200, 0.15);
+      --border-hover: rgba(0, 255, 200, 0.4);
+      --accent-primary: #00ffc8;
+      --accent-secondary: #00d4ff;
+      --accent-warning: #ffaa00;
+      --accent-danger: #ff4757;
+      --accent-success: #00ff88;
+      --text-primary: #e8e8e8;
+      --text-secondary: #8888a0;
+      --text-muted: #4a4a5a;
+      --glow-primary: 0 0 20px rgba(0, 255, 200, 0.3);
+      --glow-secondary: 0 0 15px rgba(0, 212, 255, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 400px;
+      max-height: 600px;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(0, 255, 200, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 200, 0.02) 1px, transparent 1px);
+      background-size: 25px 25px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* App container */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--accent-primary);
+    }
+
+    .logo-text span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat-item {
+      flex: 1;
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-item.enabled .stat-value { color: var(--accent-success); }
+    .stat-item.disabled .stat-value { color: var(--accent-danger); }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Search bar */
+    .search-bar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .filter-tab:hover {
+      background: rgba(0, 255, 200, 0.05);
+    }
+
+    .filter-tab.active {
+      background: rgba(0, 255, 200, 0.1);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .content::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 2px;
+    }
+
+    /* Extension list */
+    .extension-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .extension-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .extension-item:hover {
+      border-color: var(--border-hover);
+      transform: translateX(4px);
+    }
+
+    .extension-item.disabled {
+      opacity: 0.5;
+    }
+
+    .extension-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .extension-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .extension-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .extension-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 10px;
+    }
+
+    .extension-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-success);
+      box-shadow: 0 0 8px var(--accent-success);
+    }
+
+    .status-dot.disabled {
+      background: var(--accent-danger);
+      box-shadow: 0 0 8px var(--accent-danger);
+    }
+
+    .toggle-switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 11px;
+      background: var(--bg-tertiary);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-switch::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      top: 3px;
+      left: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-switch.active {
+      background: rgba(0, 255, 200, 0.2);
+    }
+
+    .toggle-switch.active::before {
+      background: var(--accent-primary);
+      left: 21px;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .action-btn.danger:hover {
+      border-color: var(--accent-danger);
+      color: var(--accent-danger);
+    }
+
+    .action-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Groups view */
+    .groups-view, .rules-view {
+      display: none;
+    }
+
+    .groups-view.active, .rules-view.active {
+      display: block;
+    }
+
+    .groups-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .group-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .group-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .group-info {
+      flex: 1;
+    }
+
+    .group-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .group-count {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Rules view */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .rule-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .rule-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .rule-icon.domain {
+      background: rgba(170, 0, 255, 0.1);
+    }
+
+    .rule-icon.schedule {
+      background: rgba(255, 170, 0, 0.1);
+    }
+
+    .rule-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rule-name {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .rule-pattern {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-link {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .footer-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .footer-btn.primary {
+      background: rgba(0, 255, 200, 0.1);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .footer-btn.primary:hover {
+      background: rgba(0, 255, 200, 0.2);
+    }
+
+    .footer-btn.secondary {
+      background: transparent;
+      border-color: var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .footer-btn.secondary:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent-primary);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 12px;
+      color: var(--accent-primary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">
+          <div class="logo-icon">&#9889;</div>
+          <span class="logo-text">EXT<span>.MGR</span></span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <button class="icon-btn" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-item enabled">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Enabled</div>
+        </div>
+        <div class="stat-item disabled">
+          <div class="stat-value">4</div>
+          <div class="stat-label">Disabled</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" placeholder="Search extensions..." id="searchInput">
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-view="extensions">All</button>
+      <button class="filter-tab" data-view="enabled">Enabled</button>
+      <button class="filter-tab" data-view="disabled">Disabled</button>
+      <button class="filter-tab" data-view="groups">Groups</button>
+      <button class="filter-tab" data-view="rules">Rules</button>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Extensions View -->
+      <div class="extensions-view active" id="extensionsView">
+        <div class="extension-list" id="extensionList">
+          <!-- Extension 1 -->
+          <div class="extension-item" data-id="1">
+            <div class="extension-icon">&#9889;</div>
+            <div class="extension-info">
+              <div class="extension-name">React Developer Tools</div>
+              <div class="extension-meta">
+                <span>v4.28.0</span>
+                <span>Dev</span>
+              </div>
+            </div>
+            <div class="extension-right">
+              <div class="quick-actions">
+                <button class="action-btn" title="Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-dot"></div>
+              <button class="toggle-switch active" data-id="1"></button>
+            </div>
+          </div>
+
+          <!-- Extension 2 -->
+          <div class="extension-item" data-id="2">
+            <div class="extension-icon">&#128027;</div>
+            <div class="extension-info">
+              <div class="extension-name">GitHub Copilot</div>
+              <div class="extension-meta">
+                <span>v1.234.0</span>
+                <span>AI</span>
+              </div>
+            </div>
+            <div class="extension-right">
+              <div class="quick-actions">
+                <button class="action-btn" title="Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-dot"></div>
+              <button class="toggle-switch active" data-id="2"></button>
+            </div>
+          </div>
+
+          <!-- Extension 3 -->
+          <div class="extension-item disabled" data-id="3">
+            <div class="extension-icon">&#127769;</div>
+            <div class="extension-info">
+              <div class="extension-name">Dark Reader</div>
+              <div class="extension-meta">
+                <span>v2024.1.0</span>
+                <span>Privacy</span>
+              </div>
+            </div>
+            <div class="extension-right">
+              <div class="quick-actions">
+                <button class="action-btn" title="Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+                <button class="action-btn danger" title="Uninstall">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-dot"></div>
+              <button class="toggle-switch" data-id="3"></button>
+            </div>
+          </div>
+
+          <!-- Extension 4 -->
+          <div class="extension-item" data-id="4">
+            <div class="extension-icon">&#128269;</div>
+            <div class="extension-info">
+              <div class="extension-name">uBlock Origin</div>
+              <div class="extension-meta">
+                <span>v1.56.0</span>
+                <span>Privacy</span>
+              </div>
+            </div>
+            <div class="extension-right">
+              <div class="quick-actions">
+                <button class="action-btn" title="Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-dot"></div>
+              <button class="toggle-switch active" data-id="4"></button>
+            </div>
+          </div>
+
+          <!-- Extension 5 -->
+          <div class="extension-item" data-id="5">
+            <div class="extension-icon">&#128031;</div>
+            <div class="extension-info">
+              <div class="extension-name">Vue.js Snippets</div>
+              <div class="extension-meta">
+                <span>v1.5.0</span>
+                <span>Dev</span>
+              </div>
+            </div>
+            <div class="extension-right">
+              <div class="quick-actions">
+                <button class="action-btn" title="Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-dot"></div>
+              <button class="toggle-switch active" data-id="5"></button>
+            </div>
+          </div>
+
+          <!-- Extension 6 -->
+          <div class="extension-item disabled" data-id="6">
+            <div class="extension-icon">&#128202;</div>
+            <div class="extension-info">
+              <div class="extension-name">JSON Viewer</div>
+              <div class="extension-meta">
+                <span>v3.2.0</span>
+                <span>Dev</span>
+              </div>
+            </div>
+            <div class="extension-right">
+              <div class="quick-actions">
+                <button class="action-btn" title="Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-dot"></div>
+              <button class="toggle-switch" data-id="6"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Groups View -->
+      <div class="groups-view" id="groupsView">
+        <div class="groups-list">
+          <div class="group-item">
+            <div class="group-icon" style="background: rgba(0, 255, 200, 0.1); color: var(--accent-primary);">&#128187;</div>
+            <div class="group-info">
+              <div class="group-name">Development</div>
+              <div class="group-count">4 extensions</div>
+            </div>
+            <button class="toggle-switch active"></button>
+          </div>
+
+          <div class="group-item">
+            <div class="group-icon" style="background: rgba(170, 0, 255, 0.1); color: #aa00ff;">&#128737;</div>
+            <div class="group-info">
+              <div class="group-name">Privacy</div>
+              <div class="group-count">3 extensions</div>
+            </div>
+            <button class="toggle-switch active"></button>
+          </div>
+
+          <div class="group-item">
+            <div class="group-icon" style="background: rgba(0, 212, 255, 0.1); color: var(--accent-secondary);">&#129504;</div>
+            <div class="group-info">
+              <div class="group-name">AI Tools</div>
+              <div class="group-count">2 extensions</div>
+            </div>
+            <button class="toggle-switch"></button>
+          </div>
+
+          <div class="group-item">
+            <div class="group-icon" style="background: rgba(255, 170, 0, 0.1); color: var(--accent-warning);">&#127912;</div>
+            <div class="group-info">
+              <div class="group-name">Design</div>
+              <div class="group-count">2 extensions</div>
+            </div>
+            <button class="toggle-switch active"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules View -->
+      <div class="rules-view" id="rulesView">
+        <div class="rules-list">
+          <div class="rule-item">
+            <div class="rule-icon domain">&#127760;</div>
+            <div class="rule-info">
+              <div class="rule-name">GitHub Mode</div>
+              <div class="rule-pattern">github.com/* -> Enable Dev</div>
+            </div>
+            <button class="toggle-switch active"></button>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-icon schedule">&#9200;</div>
+            <div class="rule-info">
+              <div class="rule-name">Work Hours</div>
+              <div class="rule-pattern">09:00-18:00, Mon-Fri</div>
+            </div>
+            <button class="toggle-switch active"></button>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-icon domain">&#128196;</div>
+            <div class="rule-info">
+              <div class="rule-name">Docs Mode</div>
+              <div class="rule-pattern">docs.google.com/* -> Enable Writing</div>
+            </div>
+            <button class="toggle-switch"></button>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-icon schedule">&#127769;</div>
+            <div class="rule-info">
+              <div class="rule-name">Night Mode</div>
+              <div class="rule-pattern">22:00-07:00 -> Privacy only</div>
+            </div>
+            <button class="toggle-switch"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-link" id="openFullBtn">Open full &#8594;</span>
+      <div class="footer-actions">
+        <button class="footer-btn secondary" id="manageGroupsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <circle cx="4" cy="8" r="2"/>
+            <circle cx="20" cy="8" r="2"/>
+            <circle cx="4" cy="16" r="2"/>
+            <circle cx="20" cy="16" r="2"/>
+          </svg>
+          Groups
+        </button>
+        <button class="footer-btn primary" id="newRuleBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Rule
+        </button>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Action completed</div>
+  </div>
+
+  <script>
+    // View switching
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const extensionsView = document.getElementById('extensionsView');
+    const groupsView = document.getElementById('groupsView');
+    const rulesView = document.getElementById('rulesView');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        const view = this.dataset.view;
+
+        // Update active tab
+        filterTabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+
+        // Show corresponding view
+        extensionsView.classList.remove('active');
+        groupsView.classList.remove('active');
+        rulesView.classList.remove('active');
+
+        if (view === 'groups') {
+          groupsView.classList.add('active');
+        } else if (view === 'rules') {
+          rulesView.classList.add('active');
+        } else {
+          extensionsView.classList.add('active');
+        }
+      });
+    });
+
+    // Toggle switches
+    document.querySelectorAll('.toggle-switch').forEach(toggle => {
+      toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        this.classList.toggle('active');
+
+        // Update status dot for extension items
+        const extItem = this.closest('.extension-item');
+        if (extItem) {
+          extItem.classList.toggle('disabled', !this.classList.contains('active'));
+          extItem.querySelector('.status-dot')?.classList.toggle('disabled', !this.classList.contains('active'));
+        }
+
+        showToast(this.classList.contains('active') ? 'Enabled' : 'Disabled');
+      });
+    });
+
+    // Search
+    const searchInput = document.getElementById('searchInput');
+    const extensionItems = document.querySelectorAll('.extension-item');
+
+    searchInput?.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      extensionItems.forEach(item => {
+        const name = item.querySelector('.extension-name').textContent.toLowerCase();
+        item.style.display = name.includes(query) ? 'flex' : 'none';
+      });
+    });
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    // Footer buttons
+    document.getElementById('openFullBtn')?.addEventListener('click', () => {
+      showToast('Opening full management...');
+    });
+
+    document.getElementById('newRuleBtn')?.addEventListener('click', () => {
+      showToast('Opening rule editor...');
+    });
+  </script>
+</body>
+</html>
