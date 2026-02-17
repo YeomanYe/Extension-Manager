@@ -1,0 +1,102 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GroupList > Snapshot Tests > normal: should match snapshot with custom empty message 1`] = `
+<div>
+  <div
+    class="group-list-empty"
+  >
+    <p>
+      Custom empty
+    </p>
+  </div>
+</div>
+`;
+
+exports[`GroupList > Snapshot Tests > normal: should match snapshot with empty groups 1`] = `
+<div>
+  <div
+    class="group-list-empty"
+  >
+    <p>
+      No groups yet
+    </p>
+  </div>
+</div>
+`;
+
+exports[`GroupList > Snapshot Tests > normal: should match snapshot with groups 1`] = `
+<div>
+  <div
+    class="group-list"
+  >
+    <div
+      class="group-card"
+      role="button"
+      tabindex="0"
+    >
+      <div
+        class="group-icon"
+        style="width: 36px; height: 36px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+      >
+        📁
+      </div>
+      <div
+        class="group-info"
+      >
+        <div
+          class="group-name"
+        >
+          Group One
+        </div>
+        <div
+          class="group-count"
+        >
+          2 extensions
+        </div>
+      </div>
+      <button
+        class="toggle-switch toggle-md active"
+        type="button"
+      >
+        <span
+          class="toggle-thumb"
+        />
+      </button>
+    </div>
+    <div
+      class="group-card"
+      role="button"
+      tabindex="0"
+    >
+      <div
+        class="group-icon"
+        style="width: 36px; height: 36px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+      >
+        📁
+      </div>
+      <div
+        class="group-info"
+      >
+        <div
+          class="group-name"
+        >
+          Group Two
+        </div>
+        <div
+          class="group-count"
+        >
+          1 extension
+        </div>
+      </div>
+      <button
+        class="toggle-switch toggle-md"
+        type="button"
+      >
+        <span
+          class="toggle-thumb"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;

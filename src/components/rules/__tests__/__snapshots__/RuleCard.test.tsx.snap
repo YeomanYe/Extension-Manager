@@ -1,0 +1,79 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RuleCard > Snapshot Tests > normal: should match snapshot for domain rule 1`] = `
+<div>
+  <div
+    class="rule-card"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="rule-icon rule-icon-domain"
+      style="background: rgba(170, 0, 255, 0.1); color: rgb(170, 0, 255);"
+    >
+      🌐
+    </div>
+    <div
+      class="rule-info"
+    >
+      <div
+        class="rule-name"
+      >
+        Test Domain Rule
+      </div>
+      <div
+        class="rule-pattern"
+      >
+        *.example.com, test.com -&gt; Enable
+      </div>
+    </div>
+    <button
+      class="toggle-switch toggle-sm active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`RuleCard > Snapshot Tests > normal: should match snapshot for schedule rule 1`] = `
+<div>
+  <div
+    class="rule-card"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="rule-icon rule-icon-schedule"
+      style="background: rgba(255, 170, 0, 0.1); color: var(--accent-warning, #ffaa00);"
+    >
+      ⏰
+    </div>
+    <div
+      class="rule-info"
+    >
+      <div
+        class="rule-name"
+      >
+        Test Schedule Rule
+      </div>
+      <div
+        class="rule-pattern"
+      >
+        09:00-17:00, Mon Tue Wed Thu Fri
+      </div>
+    </div>
+    <button
+      class="toggle-switch toggle-sm active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;

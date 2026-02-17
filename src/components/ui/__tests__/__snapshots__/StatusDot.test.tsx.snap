@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`StatusDot > Snapshot Tests > normal: should match snapshot for disabled status 1`] = `
+<div>
+  <span
+    class="status-dot status-md disabled"
+  />
+</div>
+`;
+
+exports[`StatusDot > Snapshot Tests > normal: should match snapshot for enabled status 1`] = `
+<div>
+  <span
+    class="status-dot status-md enabled"
+  />
+</div>
+`;
+
+exports[`StatusDot > Snapshot Tests > normal: should match snapshot for large size 1`] = `
+<div>
+  <span
+    class="status-dot status-lg enabled"
+  />
+</div>
+`;
+
+exports[`StatusDot > Snapshot Tests > normal: should match snapshot for medium size 1`] = `
+<div>
+  <span
+    class="status-dot status-md enabled"
+  />
+</div>
+`;
+
+exports[`StatusDot > Snapshot Tests > normal: should match snapshot for small size 1`] = `
+<div>
+  <span
+    class="status-dot status-sm enabled"
+  />
+</div>
+`;

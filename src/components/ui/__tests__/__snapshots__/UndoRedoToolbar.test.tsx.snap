@@ -1,0 +1,132 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`UndoRedoToolbar > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="undo-redo-toolbar"
+  >
+    <div
+      class="undo-redo-buttons"
+    >
+      <button
+        class="undo-redo-btn undo-btn"
+        title="Undo: Enabled Test Extension"
+      >
+        <span
+          class="btn-icon"
+        >
+          <svg
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+          >
+            <path
+              d="M3 7v6h6"
+            />
+            <path
+              d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"
+            />
+          </svg>
+        </span>
+        <span
+          class="btn-label"
+        >
+          Undo
+        </span>
+        <span
+          class="btn-count"
+        >
+          1
+        </span>
+      </button>
+      <button
+        class="undo-redo-btn redo-btn"
+        title="Redo: Disable Test Extension"
+      >
+        <span
+          class="btn-icon"
+        >
+          <svg
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+          >
+            <path
+              d="M21 7v6h-6"
+            />
+            <path
+              d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"
+            />
+          </svg>
+        </span>
+        <span
+          class="btn-label"
+        >
+          Redo
+        </span>
+        <span
+          class="btn-count"
+        >
+          1
+        </span>
+      </button>
+    </div>
+    <div
+      class="history-preview"
+    >
+      <div
+        class="history-item undo-preview"
+      >
+        <span
+          class="history-icon"
+        >
+          ↩
+        </span>
+        <span
+          class="history-name"
+        >
+          Test Extension
+        </span>
+        <span
+          class="history-time"
+        >
+          10:30
+        </span>
+      </div>
+    </div>
+    <div
+      class="shortcuts-hint"
+    >
+      <kbd>
+        Ctrl
+      </kbd>
+      +
+      <kbd>
+        Z
+      </kbd>
+       / 
+      <kbd>
+        Ctrl
+      </kbd>
+      +
+      <kbd>
+        Shift
+      </kbd>
+      +
+      <kbd>
+        Z
+      </kbd>
+    </div>
+  </div>
+</div>
+`;

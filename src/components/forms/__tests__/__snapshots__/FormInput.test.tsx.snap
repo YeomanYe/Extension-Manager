@@ -1,0 +1,68 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FormInput > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="form-group"
+  >
+    <input
+      class="form-input"
+      id=":rd:"
+      value=""
+    />
+  </div>
+</div>
+`;
+
+exports[`FormInput > Snapshot Tests > normal: should match snapshot as textarea 1`] = `
+<div>
+  <div
+    class="form-group"
+  >
+    <textarea
+      class="form-input"
+      id=":rg:"
+      rows="3"
+    />
+  </div>
+</div>
+`;
+
+exports[`FormInput > Snapshot Tests > normal: should match snapshot with error 1`] = `
+<div>
+  <div
+    class="form-group has-error"
+  >
+    <input
+      class="form-input"
+      id=":rf:"
+      value=""
+    />
+    <span
+      class="form-error"
+    >
+      Error message
+    </span>
+  </div>
+</div>
+`;
+
+exports[`FormInput > Snapshot Tests > normal: should match snapshot with label 1`] = `
+<div>
+  <div
+    class="form-group"
+  >
+    <label
+      class="form-label"
+      for=":re:"
+    >
+      Test Label
+    </label>
+    <input
+      class="form-input"
+      id=":re:"
+      value=""
+    />
+  </div>
+</div>
+`;

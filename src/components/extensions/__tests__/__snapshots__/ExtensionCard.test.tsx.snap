@@ -1,0 +1,304 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExtensionCard > Snapshot Tests > normal: should match snapshot for compact variant 1`] = `
+<div>
+  <div
+    class="extension-item"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="extension-icon"
+      style="width: 28px; height: 28px;"
+    >
+      ⚡
+    </div>
+    <span
+      class="extension-name"
+    >
+      Test Extension
+    </span>
+    <button
+      class="toggle-switch toggle-sm active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`ExtensionCard > Snapshot Tests > normal: should match snapshot for default variant 1`] = `
+<div>
+  <div
+    class="extension-card"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="extension-icon"
+      style="width: 40px; height: 40px;"
+    >
+      ⚡
+    </div>
+    <div
+      class="extension-info"
+    >
+      <div
+        class="extension-name"
+      >
+        Test Extension
+      </div>
+      <div
+        class="extension-meta"
+      >
+        <span>
+          v
+          1.0.0
+        </span>
+      </div>
+    </div>
+    <div
+      class="extension-actions"
+    >
+      <div
+        class="quick-actions"
+      >
+        <button
+          class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+          title="Settings"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="3"
+            />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+            />
+          </svg>
+        </button>
+        <button
+          class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+          title="Uninstall"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <polyline
+              points="3 6 5 6 21 6"
+            />
+            <path
+              d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            />
+          </svg>
+        </button>
+      </div>
+      <span
+        class="status-dot status-sm enabled"
+      />
+      <button
+        class="toggle-switch toggle-sm active"
+        type="button"
+      >
+        <span
+          class="toggle-thumb"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExtensionCard > Snapshot Tests > normal: should match snapshot for disabled extension 1`] = `
+<div>
+  <div
+    class="extension-card disabled"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="extension-icon"
+      style="width: 40px; height: 40px;"
+    >
+      ⚡
+    </div>
+    <div
+      class="extension-info"
+    >
+      <div
+        class="extension-name"
+      >
+        Test Extension
+      </div>
+      <div
+        class="extension-meta"
+      >
+        <span>
+          v
+          1.0.0
+        </span>
+      </div>
+    </div>
+    <div
+      class="extension-actions"
+    >
+      <div
+        class="quick-actions"
+      >
+        <button
+          class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+          title="Settings"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="3"
+            />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+            />
+          </svg>
+        </button>
+        <button
+          class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+          title="Uninstall"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <polyline
+              points="3 6 5 6 21 6"
+            />
+            <path
+              d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            />
+          </svg>
+        </button>
+      </div>
+      <span
+        class="status-dot status-sm disabled"
+      />
+      <button
+        class="toggle-switch toggle-sm"
+        type="button"
+      >
+        <span
+          class="toggle-thumb"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExtensionCard > Snapshot Tests > normal: should match snapshot with all callbacks 1`] = `
+<div>
+  <div
+    class="extension-card"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="extension-icon"
+      style="width: 40px; height: 40px;"
+    >
+      ⚡
+    </div>
+    <div
+      class="extension-info"
+    >
+      <div
+        class="extension-name"
+      >
+        Test Extension
+      </div>
+      <div
+        class="extension-meta"
+      >
+        <span>
+          v
+          1.0.0
+        </span>
+      </div>
+    </div>
+    <div
+      class="extension-actions"
+    >
+      <div
+        class="quick-actions"
+      >
+        <button
+          class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+          title="Settings"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="3"
+            />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+            />
+          </svg>
+        </button>
+        <button
+          class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+          title="Uninstall"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <polyline
+              points="3 6 5 6 21 6"
+            />
+            <path
+              d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            />
+          </svg>
+        </button>
+      </div>
+      <span
+        class="status-dot status-sm enabled"
+      />
+      <button
+        class="toggle-switch toggle-sm active"
+        type="button"
+      >
+        <span
+          class="toggle-thumb"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;

@@ -1,0 +1,94 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExtensionActions > Snapshot Tests > normal: should match snapshot for disabled state 1`] = `
+<div>
+  <div
+    class="extension-actions "
+  >
+    <button
+      class="toggle-switch toggle-md"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`ExtensionActions > Snapshot Tests > normal: should match snapshot for enabled state 1`] = `
+<div>
+  <div
+    class="extension-actions "
+  >
+    <button
+      class="toggle-switch toggle-md active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`ExtensionActions > Snapshot Tests > normal: should match snapshot with all actions 1`] = `
+<div>
+  <div
+    class="extension-actions "
+  >
+    <button
+      class="toggle-switch toggle-md active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+    <button
+      class="btn btn-ghost btn-sm css-snhhdu"
+      title="Settings"
+    >
+      <svg
+        fill="none"
+        height="16"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="16"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="3"
+        />
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+        />
+      </svg>
+    </button>
+    <button
+      class="btn btn-ghost btn-sm css-snhhdu"
+      title="Uninstall"
+    >
+      <svg
+        fill="none"
+        height="16"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="16"
+      >
+        <polyline
+          points="3 6 5 6 21 6"
+        />
+        <path
+          d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;

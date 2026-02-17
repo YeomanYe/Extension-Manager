@@ -1,0 +1,366 @@
+/* Form Group */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group.has-error .form-input,
+.form-group.has-error .form-select {
+  border-color: var(--accent-danger, #ff4757);
+}
+
+.form-group.has-error .form-select-wrapper::after {
+  color: var(--accent-danger, #ff4757);
+}
+
+/* Form Label */
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #8888a0);
+  margin-bottom: 8px;
+}
+
+/* Form Input */
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-glass, rgba(20, 20, 30, 0.7));
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  border-radius: 8px;
+  color: var(--text-primary, #e8e8e8);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted, #4a4a5a);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-primary, #00ffc8);
+  box-shadow: var(--glow-primary, 0 0 20px rgba(0, 255, 200, 0.3));
+}
+
+.form-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form Helper */
+.form-helper {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted, #4a4a5a);
+  margin-top: 4px;
+}
+
+/* Form Error */
+.form-error {
+  display: block;
+  font-size: 10px;
+  color: var(--accent-danger, #ff4757);
+  margin-top: 4px;
+}
+
+/* Form Select */
+.form-select-wrapper {
+  position: relative;
+}
+
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px;
+  background: var(--bg-glass, rgba(20, 20, 30, 0.7));
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  border-radius: 8px;
+  color: var(--text-primary, #e8e8e8);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  cursor: pointer;
+  appearance: none;
+  transition: all 0.3s ease;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent-primary, #00ffc8);
+  box-shadow: var(--glow-primary, 0 0 20px rgba(0, 255, 200, 0.3));
+}
+
+.form-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-select-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted, #4a4a5a);
+}
+
+.form-select-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Checkbox */
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkbox-item:hover {
+  background: rgba(0, 255, 200, 0.05);
+}
+
+.checkbox-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Compact variant - vertical layout for extension selection */
+.checkbox-item.checkbox-compact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  background: transparent;
+}
+
+.checkbox-item.checkbox-compact:hover {
+  background: rgba(0, 255, 200, 0.05);
+}
+
+/* Icon only variant for very compact lists */
+.checkbox-item.checkbox-icon-only {
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 6px;
+}
+
+.checkbox-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.checkbox-compact .checkbox-content {
+  width: 100%;
+}
+
+.checkbox-compact .checkbox-label {
+  text-align: left;
+  line-height: 1.3;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.checkbox:hover {
+  border-color: var(--accent-primary, #00ffc8);
+}
+
+.checkbox.checked {
+  background: rgba(0, 255, 200, 0.2);
+  border-color: var(--accent-primary, #00ffc8);
+}
+
+.checkbox svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent-primary, #00ffc8);
+}
+
+.checkbox-icon {
+  font-size: 16px;
+}
+
+.checkbox-label {
+  font-size: 12px;
+  color: var(--text-primary, #e8e8e8);
+}
+
+/* Radio */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-group-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #8888a0);
+  margin-bottom: 4px;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio-item:hover {
+  background: rgba(0, 255, 200, 0.05);
+}
+
+.radio-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.radio:hover {
+  border-color: var(--accent-primary, #00ffc8);
+}
+
+.radio.active {
+  border-color: var(--accent-primary, #00ffc8);
+}
+
+.radio.active::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary, #00ffc8);
+}
+
+.radio-label {
+  font-size: 12px;
+  color: var(--text-primary, #e8e8e8);
+}
+
+/* Day Selector */
+.day-selector {
+  display: flex;
+  gap: 6px;
+}
+
+.day-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  background: transparent;
+  color: var(--text-secondary, #8888a0);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.day-btn:hover {
+  border-color: var(--accent-primary, #00ffc8);
+  color: var(--accent-primary, #00ffc8);
+}
+
+.day-btn.active {
+  background: rgba(0, 255, 200, 0.1);
+  border-color: var(--accent-primary, #00ffc8);
+  color: var(--accent-primary, #00ffc8);
+}
+
+.day-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Extension Select Item - Compact vertical layout without checkbox */
+.extension-select-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  background: var(--bg-glass, rgba(20, 20, 30, 0.7));
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.extension-select-item:hover {
+  border-color: var(--accent-primary, #00ffc8);
+  background: rgba(0, 255, 200, 0.05);
+}
+
+.extension-select-item.selected {
+  border-color: var(--accent-primary, #00ffc8);
+  background: rgba(0, 255, 200, 0.1);
+  box-shadow: var(--glow-primary, 0 0 15px rgba(0, 255, 200, 0.2));
+}
+
+.extension-select-item.is-group {
+  border-color: rgba(0, 255, 200, 0.3);
+}
+
+.extension-select-icon {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.extension-select-label {
+  font-size: 10px;
+  color: var(--text-primary, #e8e8e8);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  line-height: 1.2;
+}
+
+/* Extension select list - horizontal grid layout */
+.extension-select-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

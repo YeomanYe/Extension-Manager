@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RuleIcon > Snapshot Tests > normal: should match snapshot for domain type 1`] = `
+<div>
+  <div
+    class="rule-icon rule-icon-domain"
+    style="background: rgba(170, 0, 255, 0.1); color: rgb(170, 0, 255);"
+  >
+    🌐
+  </div>
+</div>
+`;
+
+exports[`RuleIcon > Snapshot Tests > normal: should match snapshot for schedule type 1`] = `
+<div>
+  <div
+    class="rule-icon rule-icon-schedule"
+    style="background: rgba(255, 170, 0, 0.1); color: var(--accent-warning, #ffaa00);"
+  >
+    ⏰
+  </div>
+</div>
+`;

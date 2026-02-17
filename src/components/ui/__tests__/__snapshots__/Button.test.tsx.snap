@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Button > Snapshot Tests > normal: should match snapshot for danger button 1`] = `
+<button
+  class="btn btn-danger btn-md css-24q1bf"
+>
+  Danger Button
+</button>
+`;
+
+exports[`Button > Snapshot Tests > normal: should match snapshot for disabled button 1`] = `
+<button
+  class="btn btn-primary btn-md css-1ht0uiy"
+  disabled=""
+>
+  Disabled Button
+</button>
+`;
+
+exports[`Button > Snapshot Tests > normal: should match snapshot for ghost button 1`] = `
+<button
+  class="btn btn-ghost btn-md css-9uaipf"
+>
+  Ghost Button
+</button>
+`;
+
+exports[`Button > Snapshot Tests > normal: should match snapshot for loading button 1`] = `
+<button
+  class="btn btn-primary btn-md btn-loading css-1ht0uiy"
+  disabled=""
+>
+  <span
+    class="btn-spinner css-1tvml3y"
+  />
+  Loading Button
+</button>
+`;
+
+exports[`Button > Snapshot Tests > normal: should match snapshot for primary button 1`] = `
+<button
+  class="btn btn-primary btn-md css-1ht0uiy"
+>
+  Primary Button
+</button>
+`;
+
+exports[`Button > Snapshot Tests > normal: should match snapshot for secondary button 1`] = `
+<button
+  class="btn btn-secondary btn-md css-1dse6t3"
+>
+  Secondary Button
+</button>
+`;
+
+exports[`IconButton > Snapshot Tests > normal: should match snapshot for icon button 1`] = `
+<button
+  class="icon-btn icon-btn-md icon-btn-default css-1dfp2kr"
+>
+  Icon
+</button>
+`;

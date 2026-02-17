@@ -1,0 +1,113 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FilterTab > Snapshot Tests > normal: should match snapshot for active tab 1`] = `
+<div>
+  <button
+    class="filter-tab active"
+  >
+    Tab 1
+  </button>
+</div>
+`;
+
+exports[`FilterTab > Snapshot Tests > normal: should match snapshot for inactive tab 1`] = `
+<div>
+  <button
+    class="filter-tab"
+  >
+    Tab 1
+  </button>
+</div>
+`;
+
+exports[`FilterTab > Snapshot Tests > normal: should match snapshot for tab with count 1`] = `
+<div>
+  <button
+    class="filter-tab"
+  >
+    Tab 1
+    <span
+      class="tab-count"
+    >
+      10
+    </span>
+  </button>
+</div>
+`;
+
+exports[`FilterTabs > Snapshot Tests > normal: should match snapshot for controlled active tab 1`] = `
+<div>
+  <div
+    class="filter-tabs"
+  >
+    <button
+      class="filter-tab"
+    >
+      Tab 1
+    </button>
+    <button
+      class="filter-tab active"
+    >
+      Tab 2
+    </button>
+    <button
+      class="filter-tab"
+    >
+      Tab 3
+    </button>
+  </div>
+</div>
+`;
+
+exports[`FilterTabs > Snapshot Tests > normal: should match snapshot for default tabs 1`] = `
+<div>
+  <div
+    class="filter-tabs"
+  >
+    <button
+      class="filter-tab active"
+    >
+      Tab 1
+    </button>
+    <button
+      class="filter-tab"
+    >
+      Tab 2
+    </button>
+    <button
+      class="filter-tab"
+    >
+      Tab 3
+    </button>
+  </div>
+</div>
+`;
+
+exports[`FilterTabs > Snapshot Tests > normal: should match snapshot for tabs with counts 1`] = `
+<div>
+  <div
+    class="filter-tabs"
+  >
+    <button
+      class="filter-tab active"
+    >
+      Tab 1
+      <span
+        class="tab-count"
+      >
+        5
+      </span>
+    </button>
+    <button
+      class="filter-tab"
+    >
+      Tab 2
+      <span
+        class="tab-count"
+      >
+        10
+      </span>
+    </button>
+  </div>
+</div>
+`;

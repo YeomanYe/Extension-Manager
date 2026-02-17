@@ -1,0 +1,80 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ViewSelect > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="view-select-dropdown"
+  >
+    <button
+      class="view-select-trigger"
+      type="button"
+    >
+      <span
+        class="view-select-value"
+      >
+        Grid View
+      </span>
+      <span
+        class="view-select-arrow"
+      >
+        ▼
+      </span>
+    </button>
+  </div>
+</div>
+`;
+
+exports[`ViewSelect > Snapshot Tests > normal: should match snapshot when open 1`] = `
+<div>
+  <div
+    class="view-select-dropdown open"
+  >
+    <button
+      class="view-select-trigger"
+      type="button"
+    >
+      <span
+        class="view-select-value"
+      >
+        Grid View
+      </span>
+      <span
+        class="view-select-arrow"
+      >
+        ▼
+      </span>
+    </button>
+    <div
+      class="view-select-dropdown-menu"
+    >
+      <div
+        class="view-select-option selected"
+      >
+        <span
+          class="view-select-option-label"
+        >
+          Grid View
+        </span>
+      </div>
+      <div
+        class="view-select-option"
+      >
+        <span
+          class="view-select-option-label"
+        >
+          List View
+        </span>
+      </div>
+      <div
+        class="view-select-option"
+      >
+        <span
+          class="view-select-option-label"
+        >
+          Compact View
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;

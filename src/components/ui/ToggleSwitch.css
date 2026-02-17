@@ -1,0 +1,76 @@
+/* Toggle Switch Base */
+.toggle-switch {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  padding: 3px;
+}
+
+.toggle-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-thumb {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  top: 2px;
+  left: 2px;
+  transition: all 0.2s ease;
+}
+
+/* Toggle Sizes */
+.toggle-sm {
+  width: 32px;
+  height: 18px;
+}
+
+.toggle-sm .toggle-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.toggle-md {
+  width: 38px;
+  height: 22px;
+}
+
+.toggle-lg {
+  width: 48px;
+  height: 26px;
+}
+
+.toggle-lg .toggle-thumb {
+  width: 20px;
+  height: 20px;
+}
+
+/* Active State */
+.toggle-switch.active {
+  background: rgba(0, 255, 200, 0.2);
+  border-color: var(--accent-primary);
+}
+
+.toggle-switch.active .toggle-thumb {
+  background: var(--accent-primary);
+  left: calc(100% - 18px);
+}
+
+.toggle-lg.toggle-switch.active .toggle-thumb {
+  left: calc(100% - 22px);
+}
+
+/* Hover State */
+.toggle-switch:not(:disabled):hover {
+  border-color: var(--border-hover);
+}
+
+.toggle-switch:not(:disabled):hover .toggle-thumb {
+  background: var(--text-secondary);
+}

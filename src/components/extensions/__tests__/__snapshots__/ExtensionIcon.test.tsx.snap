@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExtensionIcon > Snapshot Tests > normal: should match snapshot with emoji fallback 1`] = `
+<div>
+  <div
+    class="extension-icon"
+    style="width: 40px; height: 40px;"
+  >
+    ⚡
+  </div>
+</div>
+`;
+
+exports[`ExtensionIcon > Snapshot Tests > normal: should match snapshot with image 1`] = `
+<div>
+  <img
+    alt="Test"
+    class="extension-icon-img"
+    src="https://example.com/icon.png"
+    style="width: 40px; height: 40px;"
+  />
+</div>
+`;
+
+exports[`ExtensionIcon > Snapshot Tests > normal: should match snapshot with large size 1`] = `
+<div>
+  <div
+    class="extension-icon"
+    style="width: 48px; height: 48px;"
+  >
+    ⚡
+  </div>
+</div>
+`;
+
+exports[`ExtensionIcon > Snapshot Tests > normal: should match snapshot with small size 1`] = `
+<div>
+  <div
+    class="extension-icon"
+    style="width: 28px; height: 28px;"
+  >
+    ⚡
+  </div>
+</div>
+`;

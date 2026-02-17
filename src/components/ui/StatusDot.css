@@ -1,0 +1,28 @@
+/* Status Dot Base */
+.status-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--accent-success, #00ff88);
+  box-shadow: 0 0 8px var(--accent-success, #00ff88);
+}
+
+.status-dot.disabled {
+  background: var(--accent-danger, #ff4757);
+  box-shadow: 0 0 8px var(--accent-danger, #ff4757);
+}
+
+/* Status Dot Sizes */
+.status-sm {
+  width: 6px;
+  height: 6px;
+}
+
+.status-md {
+  width: 8px;
+  height: 8px;
+}
+
+.status-lg {
+  width: 12px;
+  height: 12px;
+}

@@ -1,0 +1,260 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Toast > Snapshot Tests > normal: should match snapshot for error toast 1`] = `
+<div>
+  <div
+    class="toast toast-error"
+  >
+    <span
+      class="toast-icon"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+        />
+        <line
+          x1="15"
+          x2="9"
+          y1="9"
+          y2="15"
+        />
+        <line
+          x1="9"
+          x2="15"
+          y1="9"
+          y2="15"
+        />
+      </svg>
+    </span>
+    <span
+      class="toast-message"
+    >
+      Error!
+    </span>
+    <button
+      class="toast-close"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <line
+          x1="18"
+          x2="6"
+          y1="6"
+          y2="18"
+        />
+        <line
+          x1="6"
+          x2="18"
+          y1="6"
+          y2="18"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;
+
+exports[`Toast > Snapshot Tests > normal: should match snapshot for hidden toast 1`] = `<div />`;
+
+exports[`Toast > Snapshot Tests > normal: should match snapshot for info toast 1`] = `
+<div>
+  <div
+    class="toast toast-info"
+  >
+    <span
+      class="toast-icon"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+        />
+        <line
+          x1="12"
+          x2="12"
+          y1="16"
+          y2="12"
+        />
+        <line
+          x1="12"
+          x2="12.01"
+          y1="8"
+          y2="8"
+        />
+      </svg>
+    </span>
+    <span
+      class="toast-message"
+    >
+      Info!
+    </span>
+    <button
+      class="toast-close"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <line
+          x1="18"
+          x2="6"
+          y1="6"
+          y2="18"
+        />
+        <line
+          x1="6"
+          x2="18"
+          y1="6"
+          y2="18"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;
+
+exports[`Toast > Snapshot Tests > normal: should match snapshot for success toast 1`] = `
+<div>
+  <div
+    class="toast toast-success"
+  >
+    <span
+      class="toast-icon"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <polyline
+          points="20 6 9 17 4 12"
+        />
+      </svg>
+    </span>
+    <span
+      class="toast-message"
+    >
+      Success!
+    </span>
+    <button
+      class="toast-close"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <line
+          x1="18"
+          x2="6"
+          y1="6"
+          y2="18"
+        />
+        <line
+          x1="6"
+          x2="18"
+          y1="6"
+          y2="18"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;
+
+exports[`Toast > Snapshot Tests > normal: should match snapshot for warning toast 1`] = `
+<div>
+  <div
+    class="toast toast-warning"
+  >
+    <span
+      class="toast-icon"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+        />
+        <line
+          x1="12"
+          x2="12"
+          y1="9"
+          y2="13"
+        />
+        <line
+          x1="12"
+          x2="12.01"
+          y1="17"
+          y2="17"
+        />
+      </svg>
+    </span>
+    <span
+      class="toast-message"
+    >
+      Warning!
+    </span>
+    <button
+      class="toast-close"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <line
+          x1="18"
+          x2="6"
+          y1="6"
+          y2="18"
+        />
+        <line
+          x1="6"
+          x2="18"
+          y1="6"
+          y2="18"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;
+
+exports[`useToast > Snapshot Tests > normal: should match snapshot for useToast hook 1`] = `
+<div>
+  <div>
+    <button>
+      Add Toast
+    </button>
+    <button>
+      Remove Toast
+    </button>
+  </div>
+</div>
+`;

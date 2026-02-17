@@ -1,0 +1,166 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GroupMemberSelect > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="group-member-select "
+  >
+    <div
+      class="member-select-header"
+    >
+      <label
+        class="checkbox-item"
+      >
+        <div
+          aria-checked="false"
+          class="checkbox"
+          role="checkbox"
+        />
+        <div
+          class="checkbox-content"
+        >
+          <span
+            class="checkbox-label"
+          >
+            Select All (0/2)
+          </span>
+        </div>
+      </label>
+    </div>
+    <div
+      class="member-select-list"
+    >
+      <label
+        class="checkbox-item"
+      >
+        <div
+          aria-checked="false"
+          class="checkbox"
+          role="checkbox"
+        />
+        <div
+          class="checkbox-content"
+        >
+          <span
+            class="checkbox-label"
+          >
+            ext-1
+          </span>
+        </div>
+      </label>
+      <label
+        class="checkbox-item"
+      >
+        <div
+          aria-checked="false"
+          class="checkbox"
+          role="checkbox"
+        />
+        <div
+          class="checkbox-content"
+        >
+          <span
+            class="checkbox-label"
+          >
+            ext-2
+          </span>
+        </div>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`GroupMemberSelect > Snapshot Tests > normal: should match snapshot when empty 1`] = `
+<div>
+  <div
+    class="group-member-select empty "
+  >
+    <p>
+      No extensions available
+    </p>
+  </div>
+</div>
+`;
+
+exports[`GroupMemberSelect > Snapshot Tests > normal: should match snapshot with some selected 1`] = `
+<div>
+  <div
+    class="group-member-select "
+  >
+    <div
+      class="member-select-header"
+    >
+      <label
+        class="checkbox-item"
+      >
+        <div
+          aria-checked="false"
+          class="checkbox"
+          role="checkbox"
+        />
+        <div
+          class="checkbox-content"
+        >
+          <span
+            class="checkbox-label"
+          >
+            Select All (1/2)
+          </span>
+        </div>
+      </label>
+    </div>
+    <div
+      class="member-select-list"
+    >
+      <label
+        class="checkbox-item"
+      >
+        <div
+          aria-checked="true"
+          class="checkbox checked"
+          role="checkbox"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            viewBox="0 0 24 24"
+          >
+            <polyline
+              points="20 6 9 17 4 12"
+            />
+          </svg>
+        </div>
+        <div
+          class="checkbox-content"
+        >
+          <span
+            class="checkbox-label"
+          >
+            ext-1
+          </span>
+        </div>
+      </label>
+      <label
+        class="checkbox-item"
+      >
+        <div
+          aria-checked="false"
+          class="checkbox"
+          role="checkbox"
+        />
+        <div
+          class="checkbox-content"
+        >
+          <span
+            class="checkbox-label"
+          >
+            ext-2
+          </span>
+        </div>
+      </label>
+    </div>
+  </div>
+</div>
+`;

@@ -1,0 +1,49 @@
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 20px 10px;
+  background: rgba(18, 18, 26, 0.3);
+}
+
+/* Filter Tab */
+.filter-tab {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-tab:hover {
+  background: rgba(0, 255, 200, 0.05);
+  color: var(--text-primary);
+}
+
+.filter-tab.active {
+  background: rgba(0, 255, 200, 0.08);
+  border-color: rgba(0, 255, 200, 0.2);
+  color: var(--accent-primary);
+}
+
+.tab-count {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}
+
+.filter-tab.active .tab-count {
+  background: rgba(0, 255, 200, 0.2);
+  color: var(--accent-primary);
+}

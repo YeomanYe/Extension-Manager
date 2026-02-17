@@ -1,0 +1,72 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExtensionSelectItem > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="extension-select-item"
+    role="button"
+    tabindex="0"
+  >
+    <span
+      class="extension-select-label"
+    >
+      Test Item
+    </span>
+  </div>
+</div>
+`;
+
+exports[`ExtensionSelectItem > Snapshot Tests > normal: should match snapshot as group 1`] = `
+<div>
+  <div
+    class="extension-select-item is-group"
+    role="button"
+    tabindex="0"
+  >
+    <span
+      class="extension-select-label"
+    >
+      Test Group
+    </span>
+  </div>
+</div>
+`;
+
+exports[`ExtensionSelectItem > Snapshot Tests > normal: should match snapshot with icon 1`] = `
+<div>
+  <div
+    class="extension-select-item"
+    role="button"
+    tabindex="0"
+  >
+    <span
+      class="extension-select-icon"
+    >
+      <span>
+        Icon
+      </span>
+    </span>
+    <span
+      class="extension-select-label"
+    >
+      Test
+    </span>
+  </div>
+</div>
+`;
+
+exports[`ExtensionSelectItem > Snapshot Tests > normal: should match snapshot with selected state 1`] = `
+<div>
+  <div
+    class="extension-select-item selected"
+    role="button"
+    tabindex="0"
+  >
+    <span
+      class="extension-select-label"
+    >
+      Test
+    </span>
+  </div>
+</div>
+`;

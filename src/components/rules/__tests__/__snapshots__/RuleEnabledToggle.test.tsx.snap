@@ -1,0 +1,68 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RuleEnabledToggle > Snapshot Tests > normal: should match snapshot for disabled state 1`] = `
+<div>
+  <div
+    class="rule-enabled-toggle "
+  >
+    <button
+      class="toggle-switch toggle-sm"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+    <span
+      class="toggle-label "
+    >
+      Inactive
+    </span>
+  </div>
+</div>
+`;
+
+exports[`RuleEnabledToggle > Snapshot Tests > normal: should match snapshot for enabled state 1`] = `
+<div>
+  <div
+    class="rule-enabled-toggle "
+  >
+    <button
+      class="toggle-switch toggle-sm active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+    <span
+      class="toggle-label active"
+    >
+      Active
+    </span>
+  </div>
+</div>
+`;
+
+exports[`RuleEnabledToggle > Snapshot Tests > normal: should match snapshot when toggle is disabled 1`] = `
+<div>
+  <div
+    class="rule-enabled-toggle "
+  >
+    <button
+      class="toggle-switch toggle-sm active disabled"
+      disabled=""
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+    <span
+      class="toggle-label active"
+    >
+      Active
+    </span>
+  </div>
+</div>
+`;

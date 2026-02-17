@@ -1,0 +1,68 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Checkbox > Snapshot Tests > normal: should match snapshot for checked 1`] = `
+<div>
+  <label
+    class="checkbox-item"
+  >
+    <div
+      aria-checked="true"
+      class="checkbox checked"
+      role="checkbox"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        viewBox="0 0 24 24"
+      >
+        <polyline
+          points="20 6 9 17 4 12"
+        />
+      </svg>
+    </div>
+  </label>
+</div>
+`;
+
+exports[`Checkbox > Snapshot Tests > normal: should match snapshot for compact variant 1`] = `
+<div>
+  <label
+    class="checkbox-item checkbox-compact"
+  >
+    <div
+      aria-checked="false"
+      class="checkbox"
+      role="checkbox"
+    />
+  </label>
+</div>
+`;
+
+exports[`Checkbox > Snapshot Tests > normal: should match snapshot for disabled 1`] = `
+<div>
+  <label
+    class="checkbox-item disabled"
+  >
+    <div
+      aria-checked="false"
+      class="checkbox"
+      role="checkbox"
+    />
+  </label>
+</div>
+`;
+
+exports[`Checkbox > Snapshot Tests > normal: should match snapshot for unchecked 1`] = `
+<div>
+  <label
+    class="checkbox-item"
+  >
+    <div
+      aria-checked="false"
+      class="checkbox"
+      role="checkbox"
+    />
+  </label>
+</div>
+`;

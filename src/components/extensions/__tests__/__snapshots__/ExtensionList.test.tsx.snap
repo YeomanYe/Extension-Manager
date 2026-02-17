@@ -1,0 +1,541 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExtensionList > Snapshot Tests > normal: should match snapshot with custom empty message 1`] = `
+<div>
+  <div
+    class="extension-list-empty"
+  >
+    <span
+      class="empty-icon"
+    >
+      <svg
+        height="48"
+        viewBox="0 0 32 32"
+        width="48"
+      >
+        <rect
+          fill="#12121a"
+          height="28"
+          rx="6"
+          width="28"
+          x="2"
+          y="2"
+        />
+        <path
+          d="M16 8 L24 12 L24 20 L16 24 L8 20 L8 12 Z"
+          fill="#00ffc8"
+          opacity="0.3"
+        />
+        <path
+          d="M8 12 L8 20 L12 22 L12 14 Z"
+          fill="#00b38f"
+          opacity="0.3"
+        />
+        <path
+          d="M24 12 L24 20 L20 22 L20 14 Z"
+          fill="#0099cc"
+          opacity="0.3"
+        />
+      </svg>
+    </span>
+    <p
+      class="empty-message"
+    >
+      Custom empty message
+    </p>
+  </div>
+</div>
+`;
+
+exports[`ExtensionList > Snapshot Tests > normal: should match snapshot with empty extensions 1`] = `
+<div>
+  <div
+    class="extension-list-empty"
+  >
+    <span
+      class="empty-icon"
+    >
+      <svg
+        height="48"
+        viewBox="0 0 32 32"
+        width="48"
+      >
+        <rect
+          fill="#12121a"
+          height="28"
+          rx="6"
+          width="28"
+          x="2"
+          y="2"
+        />
+        <path
+          d="M16 8 L24 12 L24 20 L16 24 L8 20 L8 12 Z"
+          fill="#00ffc8"
+          opacity="0.3"
+        />
+        <path
+          d="M8 12 L8 20 L12 22 L12 14 Z"
+          fill="#00b38f"
+          opacity="0.3"
+        />
+        <path
+          d="M24 12 L24 20 L20 22 L20 14 Z"
+          fill="#0099cc"
+          opacity="0.3"
+        />
+      </svg>
+    </span>
+    <p
+      class="empty-message"
+    >
+      No extensions found
+    </p>
+  </div>
+</div>
+`;
+
+exports[`ExtensionList > Snapshot Tests > normal: should match snapshot with extensions 1`] = `
+<div>
+  <div
+    class="extension-list"
+  >
+    <div
+      class="extension-list-search"
+    >
+      <div
+        class="search-wrapper"
+      >
+        <span
+          class="search-icon"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="11"
+              cy="11"
+              r="8"
+            />
+            <line
+              x1="21"
+              x2="16.65"
+              y1="21"
+              y2="16.65"
+            />
+          </svg>
+        </span>
+        <input
+          class="search-input"
+          placeholder="Search extensions..."
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <div
+      class="extension-list-content"
+    >
+      <div
+        class="extension-card"
+        role="button"
+        tabindex="0"
+      >
+        <div
+          class="extension-icon"
+          style="width: 40px; height: 40px;"
+        >
+          ⚛️
+        </div>
+        <div
+          class="extension-info"
+        >
+          <div
+            class="extension-name"
+          >
+            React DevTools
+          </div>
+          <div
+            class="extension-meta"
+          >
+            <span>
+              v
+              1.0.0
+            </span>
+          </div>
+        </div>
+        <div
+          class="extension-actions"
+        >
+          <div
+            class="quick-actions"
+          >
+            <button
+              class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+              title="Settings"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+                />
+              </svg>
+            </button>
+            <button
+              class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+              title="Uninstall"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <polyline
+                  points="3 6 5 6 21 6"
+                />
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                />
+              </svg>
+            </button>
+          </div>
+          <span
+            class="status-dot status-sm enabled"
+          />
+          <button
+            class="toggle-switch toggle-sm active"
+            type="button"
+          >
+            <span
+              class="toggle-thumb"
+            />
+          </button>
+        </div>
+      </div>
+      <div
+        class="extension-card"
+        role="button"
+        tabindex="0"
+      >
+        <div
+          class="extension-icon"
+          style="width: 40px; height: 40px;"
+        >
+          🌙
+        </div>
+        <div
+          class="extension-info"
+        >
+          <div
+            class="extension-name"
+          >
+            Dark Reader
+          </div>
+          <div
+            class="extension-meta"
+          >
+            <span>
+              v
+              2.0.0
+            </span>
+          </div>
+        </div>
+        <div
+          class="extension-actions"
+        >
+          <div
+            class="quick-actions"
+          >
+            <button
+              class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+              title="Settings"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+                />
+              </svg>
+            </button>
+            <button
+              class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+              title="Uninstall"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <polyline
+                  points="3 6 5 6 21 6"
+                />
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                />
+              </svg>
+            </button>
+          </div>
+          <span
+            class="status-dot status-sm enabled"
+          />
+          <button
+            class="toggle-switch toggle-sm active"
+            type="button"
+          >
+            <span
+              class="toggle-thumb"
+            />
+          </button>
+        </div>
+      </div>
+      <div
+        class="extension-card disabled"
+        role="button"
+        tabindex="0"
+      >
+        <div
+          class="extension-icon"
+          style="width: 40px; height: 40px;"
+        >
+          🤖
+        </div>
+        <div
+          class="extension-info"
+        >
+          <div
+            class="extension-name"
+          >
+            GitHub Copilot
+          </div>
+          <div
+            class="extension-meta"
+          >
+            <span>
+              v
+              1.5.0
+            </span>
+          </div>
+        </div>
+        <div
+          class="extension-actions"
+        >
+          <div
+            class="quick-actions"
+          >
+            <button
+              class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+              title="Settings"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+                />
+              </svg>
+            </button>
+            <button
+              class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+              title="Uninstall"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <polyline
+                  points="3 6 5 6 21 6"
+                />
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                />
+              </svg>
+            </button>
+          </div>
+          <span
+            class="status-dot status-sm disabled"
+          />
+          <button
+            class="toggle-switch toggle-sm"
+            type="button"
+          >
+            <span
+              class="toggle-thumb"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExtensionList > Snapshot Tests > normal: should match snapshot with search query 1`] = `
+<div>
+  <div
+    class="extension-list"
+  >
+    <div
+      class="extension-list-search"
+    >
+      <div
+        class="search-wrapper"
+      >
+        <span
+          class="search-icon"
+        >
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="11"
+              cy="11"
+              r="8"
+            />
+            <line
+              x1="21"
+              x2="16.65"
+              y1="21"
+              y2="16.65"
+            />
+          </svg>
+        </span>
+        <input
+          class="search-input"
+          placeholder="Search extensions..."
+          type="text"
+          value="React"
+        />
+      </div>
+    </div>
+    <div
+      class="extension-list-content"
+    >
+      <div
+        class="extension-card"
+        role="button"
+        tabindex="0"
+      >
+        <div
+          class="extension-icon"
+          style="width: 40px; height: 40px;"
+        >
+          ⚛️
+        </div>
+        <div
+          class="extension-info"
+        >
+          <div
+            class="extension-name"
+          >
+            React DevTools
+          </div>
+          <div
+            class="extension-meta"
+          >
+            <span>
+              v
+              1.0.0
+            </span>
+          </div>
+        </div>
+        <div
+          class="extension-actions"
+        >
+          <div
+            class="quick-actions"
+          >
+            <button
+              class="icon-btn icon-btn-sm icon-btn-default css-f6vn2i"
+              title="Settings"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21"
+                />
+              </svg>
+            </button>
+            <button
+              class="icon-btn icon-btn-sm icon-btn-danger css-yghzkg"
+              title="Uninstall"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <polyline
+                  points="3 6 5 6 21 6"
+                />
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                />
+              </svg>
+            </button>
+          </div>
+          <span
+            class="status-dot status-sm enabled"
+          />
+          <button
+            class="toggle-switch toggle-sm active"
+            type="button"
+          >
+            <span
+              class="toggle-thumb"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ScheduleCard > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="rule-card schedule-card"
+  >
+    <div
+      class="rule-icon schedule"
+    >
+      <div
+        class="rule-icon rule-icon-schedule"
+        style="background: rgba(255, 170, 0, 0.1); color: var(--accent-warning, #ffaa00);"
+      >
+        ⏰
+      </div>
+    </div>
+    <div
+      class="rule-info"
+    >
+      <div
+        class="rule-name"
+      >
+        Work Hours
+      </div>
+      <div
+        class="rule-pattern"
+      >
+        9:00 AM
+         - 
+        5:00 PM
+        <span
+          class="rule-days"
+        >
+          Weekdays
+        </span>
+      </div>
+    </div>
+    <div
+      class="rule-action"
+    >
+      <span
+        class="action-badge enable"
+      >
+        Enable
+      </span>
+    </div>
+    <div
+      class="rule-toggle"
+    >
+      <button
+        class="toggle-switch toggle-md active"
+        type="button"
+      >
+        <span
+          class="toggle-thumb"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;

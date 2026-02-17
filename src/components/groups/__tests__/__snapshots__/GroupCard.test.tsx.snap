@@ -1,0 +1,118 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GroupCard > Snapshot Tests > normal: should match snapshot for compact variant 1`] = `
+<div>
+  <div
+    class="group-item"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="group-icon"
+      style="width: 28px; height: 28px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+    >
+      📁
+    </div>
+    <div
+      class="group-info"
+    >
+      <div
+        class="group-name"
+      >
+        Test Group
+      </div>
+      <div
+        class="group-count"
+      >
+        3 extensions
+      </div>
+    </div>
+    <button
+      class="toggle-switch toggle-sm active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`GroupCard > Snapshot Tests > normal: should match snapshot for default variant 1`] = `
+<div>
+  <div
+    class="group-card"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="group-icon"
+      style="width: 36px; height: 36px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+    >
+      📁
+    </div>
+    <div
+      class="group-info"
+    >
+      <div
+        class="group-name"
+      >
+        Test Group
+      </div>
+      <div
+        class="group-count"
+      >
+        3 extensions
+      </div>
+    </div>
+    <button
+      class="toggle-switch toggle-md active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`GroupCard > Snapshot Tests > normal: should match snapshot with single extension 1`] = `
+<div>
+  <div
+    class="group-card"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="group-icon"
+      style="width: 36px; height: 36px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+    >
+      📁
+    </div>
+    <div
+      class="group-info"
+    >
+      <div
+        class="group-name"
+      >
+        Test Group
+      </div>
+      <div
+        class="group-count"
+      >
+        1 extension
+      </div>
+    </div>
+    <button
+      class="toggle-switch toggle-md active"
+      type="button"
+    >
+      <span
+        class="toggle-thumb"
+      />
+    </button>
+  </div>
+</div>
+`;

@@ -1,0 +1,56 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GroupIcon > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="group-icon"
+    style="width: 36px; height: 36px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+  >
+    📁
+  </div>
+</div>
+`;
+
+exports[`GroupIcon > Snapshot Tests > normal: should match snapshot with custom color 1`] = `
+<div>
+  <div
+    class="group-icon"
+    style="width: 36px; height: 36px; background: rgba(255, 0, 0, 0.082); color: rgb(255, 0, 0);"
+  >
+    📁
+  </div>
+</div>
+`;
+
+exports[`GroupIcon > Snapshot Tests > normal: should match snapshot with custom icon 1`] = `
+<div>
+  <div
+    class="group-icon"
+    style="width: 36px; height: 36px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+  >
+    🚀
+  </div>
+</div>
+`;
+
+exports[`GroupIcon > Snapshot Tests > normal: should match snapshot with large size 1`] = `
+<div>
+  <div
+    class="group-icon"
+    style="width: 48px; height: 48px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+  >
+    📁
+  </div>
+</div>
+`;
+
+exports[`GroupIcon > Snapshot Tests > normal: should match snapshot with small size 1`] = `
+<div>
+  <div
+    class="group-icon"
+    style="width: 28px; height: 28px; background: rgba(0, 255, 200, 0.1); color: var(--accent-primary, #00ffc8);"
+  >
+    📁
+  </div>
+</div>
+`;

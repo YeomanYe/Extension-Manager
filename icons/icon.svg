@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- 主渐变 - 霓虹绿到青色 -->
+    <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffc8"/>
+      <stop offset="100%" style="stop-color:#00d4ff"/>
+    </linearGradient>
+
+    <!-- 发光效果 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 阴影 -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00ffc8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- 背景圆形 -->
+  <circle cx="64" cy="64" r="60" fill="#0a0a0f" stroke="url(#mainGrad)" stroke-width="2"/>
+
+  <!-- 立方体/盒子 - 3D效果 -->
+  <g filter="url(#shadow)">
+    <!-- 顶面 -->
+    <path d="M64 28 L96 44 L96 72 L64 88 L32 72 L32 44 Z" fill="url(#mainGrad)" opacity="0.9"/>
+
+    <!-- 左侧面 -->
+    <path d="M32 44 L32 72 L48 88 L48 60 Z" fill="#00b38f"/>
+
+    <!-- 右侧面 -->
+    <path d="M96 44 L96 72 L80 88 L80 60 Z" fill="#0099cc"/>
+
+    <!-- 顶部高光 -->
+    <path d="M64 28 L96 44 L64 60 L32 44 Z" fill="#ffffff" opacity="0.15"/>
+  </g>
+
+  <!-- 装饰性光点 -->
+  <circle cx="64" cy="36" r="3" fill="#00ffc8" filter="url(#glow)"/>
+  <circle cx="88" cy="52" r="2" fill="#00d4ff" opacity="0.7"/>
+  <circle cx="40" cy="52" r="2" fill="#00ffc8" opacity="0.7"/>
+
+  <!-- 底部光线 -->
+  <path d="M48 100 L64 92 L80 100" stroke="url(#mainGrad)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+</svg>

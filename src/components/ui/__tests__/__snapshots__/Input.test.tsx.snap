@@ -1,0 +1,147 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Input > Snapshot Tests > normal: should match snapshot for default input 1`] = `
+<div>
+  <div
+    class="input-wrapper"
+  >
+    <input
+      class="input"
+    />
+  </div>
+</div>
+`;
+
+exports[`Input > Snapshot Tests > normal: should match snapshot for disabled input 1`] = `
+<div>
+  <div
+    class="input-wrapper"
+  >
+    <input
+      class="input"
+      disabled=""
+    />
+  </div>
+</div>
+`;
+
+exports[`Input > Snapshot Tests > normal: should match snapshot for input with error 1`] = `
+<div>
+  <div
+    class="input-wrapper has-error"
+  >
+    <input
+      class="input"
+    />
+    <span
+      class="input-error"
+    >
+      Error message
+    </span>
+  </div>
+</div>
+`;
+
+exports[`Input > Snapshot Tests > normal: should match snapshot for input with placeholder 1`] = `
+<div>
+  <div
+    class="input-wrapper"
+  >
+    <input
+      class="input"
+      placeholder="Enter text"
+    />
+  </div>
+</div>
+`;
+
+exports[`Input > Snapshot Tests > normal: should match snapshot for input with value 1`] = `
+<div>
+  <div
+    class="input-wrapper"
+  >
+    <input
+      class="input"
+      value="Test value"
+    />
+  </div>
+</div>
+`;
+
+exports[`SearchInput > Snapshot Tests > normal: should match snapshot for default search input 1`] = `
+<div>
+  <div
+    class="search-wrapper"
+  >
+    <span
+      class="search-icon"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          cx="11"
+          cy="11"
+          r="8"
+        />
+        <line
+          x1="21"
+          x2="16.65"
+          y1="21"
+          y2="16.65"
+        />
+      </svg>
+    </span>
+    <input
+      class="search-input"
+      placeholder="Search..."
+      type="text"
+      value=""
+    />
+  </div>
+</div>
+`;
+
+exports[`SearchInput > Snapshot Tests > normal: should match snapshot for search input with value 1`] = `
+<div>
+  <div
+    class="search-wrapper"
+  >
+    <span
+      class="search-icon"
+    >
+      <svg
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          cx="11"
+          cy="11"
+          r="8"
+        />
+        <line
+          x1="21"
+          x2="16.65"
+          y1="21"
+          y2="16.65"
+        />
+      </svg>
+    </span>
+    <input
+      class="search-input"
+      placeholder="Search..."
+      type="text"
+      value="Test"
+    />
+  </div>
+</div>
+`;

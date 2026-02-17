@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RulePriority > Snapshot Tests > normal: should match snapshot with editable 1`] = `
+<div>
+  <div
+    class="rule-priority editable "
+  >
+    <input
+      class="priority-input"
+      max="10"
+      min="-10"
+      type="number"
+      value="0"
+    />
+  </div>
+</div>
+`;
+
+exports[`RulePriority > Snapshot Tests > normal: should match snapshot with negative priority 1`] = `
+<div>
+  <div
+    class="rule-priority "
+    style="color: var(--accent-warning);"
+  >
+    <span
+      class="priority-badge"
+    >
+      Low (-3)
+    </span>
+  </div>
+</div>
+`;
+
+exports[`RulePriority > Snapshot Tests > normal: should match snapshot with positive priority 1`] = `
+<div>
+  <div
+    class="rule-priority "
+    style="color: var(--accent-success);"
+  >
+    <span
+      class="priority-badge"
+    >
+      High (5)
+    </span>
+  </div>
+</div>
+`;
+
+exports[`RulePriority > Snapshot Tests > normal: should match snapshot with zero priority 1`] = `
+<div>
+  <div
+    class="rule-priority "
+    style="color: var(--text-secondary);"
+  >
+    <span
+      class="priority-badge"
+    >
+      Normal
+    </span>
+  </div>
+</div>
+`;

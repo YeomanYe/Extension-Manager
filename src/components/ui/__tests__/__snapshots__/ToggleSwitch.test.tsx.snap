@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ToggleSwitch > Snapshot Tests > normal: should match snapshot for active state 1`] = `
+<div>
+  <button
+    class="toggle-switch toggle-md active"
+    type="button"
+  >
+    <span
+      class="toggle-thumb"
+    />
+  </button>
+</div>
+`;
+
+exports[`ToggleSwitch > Snapshot Tests > normal: should match snapshot for disabled state 1`] = `
+<div>
+  <button
+    class="toggle-switch toggle-md disabled"
+    disabled=""
+    type="button"
+  >
+    <span
+      class="toggle-thumb"
+    />
+  </button>
+</div>
+`;
+
+exports[`ToggleSwitch > Snapshot Tests > normal: should match snapshot for inactive state 1`] = `
+<div>
+  <button
+    class="toggle-switch toggle-md"
+    type="button"
+  >
+    <span
+      class="toggle-thumb"
+    />
+  </button>
+</div>
+`;
+
+exports[`ToggleSwitch > Snapshot Tests > normal: should match snapshot for large size 1`] = `
+<div>
+  <button
+    class="toggle-switch toggle-lg"
+    type="button"
+  >
+    <span
+      class="toggle-thumb"
+    />
+  </button>
+</div>
+`;
+
+exports[`ToggleSwitch > Snapshot Tests > normal: should match snapshot for small size 1`] = `
+<div>
+  <button
+    class="toggle-switch toggle-sm"
+    type="button"
+  >
+    <span
+      class="toggle-thumb"
+    />
+  </button>
+</div>
+`;

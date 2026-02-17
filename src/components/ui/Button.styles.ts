@@ -1,0 +1,202 @@
+/** @jsxImportSource @emotion/react */
+import styled from '@emotion/styled';
+import { css } from '@emotion/react';
+
+export const buttonBase = css`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
+const sizeStyles = {
+  sm: css`
+    padding: 6px 12px;
+    font-size: 11px;
+  `,
+  md: css`
+    padding: 8px 14px;
+    font-size: 12px;
+    border-radius: 8px;
+  `,
+  lg: css`
+    padding: 10px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+  `,
+};
+
+const variantStyles = {
+  primary: css`
+    background: rgba(0, 255, 200, 0.1);
+    border-color: #00ffc8;
+    color: #00ffc8;
+
+    &:hover:not(:disabled) {
+      background: rgba(0, 255, 200, 0.15);
+    }
+  `,
+  secondary: css`
+    background: transparent;
+    border-color: rgba(0, 255, 200, 0.12);
+    color: #8888a0;
+
+    &:hover:not(:disabled) {
+      border-color: rgba(0, 255, 200, 0.35);
+      color: #f0f0f5;
+    }
+  `,
+  danger: css`
+    background: rgba(255, 71, 87, 0.1);
+    border-color: #ff4757;
+    color: #ff4757;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 71, 87, 0.2);
+    }
+  `,
+  ghost: css`
+    background: transparent;
+    border-color: transparent;
+    color: #8888a0;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+      color: #f0f0f5;
+    }
+  `,
+};
+
+interface StyledButtonProps {
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+}
+
+export const StyledButton = styled.button<StyledButtonProps>`
+  ${buttonBase}
+  ${(props) => sizeStyles[props.size || 'md']}
+  ${(props) => variantStyles[props.variant || 'primary']}
+
+  &.btn {
+    &-primary {
+      ${variantStyles.primary}
+    }
+    &-secondary {
+      ${variantStyles.secondary}
+    }
+    &-danger {
+      ${variantStyles.danger}
+    }
+    &-ghost {
+      ${variantStyles.ghost}
+    }
+    &-sm {
+      ${sizeStyles.sm}
+    }
+    &-md {
+      ${sizeStyles.md}
+    }
+    &-lg {
+      ${sizeStyles.lg}
+    }
+    &-loading {
+      position: relative;
+    }
+  }
+`;
+
+export const iconButtonBase = css`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 200, 0.12);
+  background: transparent;
+  color: #8888a0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #00ffc8;
+    color: #00ffc8;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const iconButtonSizes = {
+  sm: css`
+    width: 28px;
+    height: 28px;
+  `,
+  md: css`
+    width: 32px;
+    height: 32px;
+  `,
+  lg: css`
+    width: 38px;
+    height: 38px;
+  `,
+};
+
+const iconButtonVariants = {
+  default: css``,
+  danger: css`
+    &:hover {
+      border-color: #ff4757;
+      color: #ff4757;
+    }
+  `,
+};
+
+interface StyledIconButtonProps {
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'default' | 'danger';
+}
+
+export const StyledIconButton = styled.button<StyledIconButtonProps>`
+  ${iconButtonBase}
+  ${(props) => iconButtonSizes[props.size || 'md']}
+  ${(props) => iconButtonVariants[props.variant || 'default']}
+`;
+
+export const buttonIconStyles = css`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+`;
+
+export const spinnerStyles = css`
+  width: 14px;
+  height: 14px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: btn-spin 0.8s linear infinite;
+
+  @keyframes btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+`;

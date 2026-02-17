@@ -1,0 +1,210 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RadioGroup > Snapshot Tests > normal: should match snapshot 1`] = `
+<div>
+  <div
+    class="radio-group"
+  >
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 1
+      </span>
+    </label>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 2
+      </span>
+    </label>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 3
+      </span>
+    </label>
+  </div>
+</div>
+`;
+
+exports[`RadioGroup > Snapshot Tests > normal: should match snapshot when disabled 1`] = `
+<div>
+  <div
+    class="radio-group"
+  >
+    <label
+      class="radio-item disabled"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 1
+      </span>
+    </label>
+    <label
+      class="radio-item disabled"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 2
+      </span>
+    </label>
+    <label
+      class="radio-item disabled"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 3
+      </span>
+    </label>
+  </div>
+</div>
+`;
+
+exports[`RadioGroup > Snapshot Tests > normal: should match snapshot with label 1`] = `
+<div>
+  <div
+    class="radio-group"
+  >
+    <span
+      class="radio-group-label"
+    >
+      Test Label
+    </span>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 1
+      </span>
+    </label>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 2
+      </span>
+    </label>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 3
+      </span>
+    </label>
+  </div>
+</div>
+`;
+
+exports[`RadioGroup > Snapshot Tests > normal: should match snapshot with selected value 1`] = `
+<div>
+  <div
+    class="radio-group"
+  >
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 1
+      </span>
+    </label>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="true"
+        class="radio active"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 2
+      </span>
+    </label>
+    <label
+      class="radio-item"
+    >
+      <div
+        aria-checked="false"
+        class="radio"
+        role="radio"
+      />
+      <span
+        class="radio-label"
+      >
+        Option 3
+      </span>
+    </label>
+  </div>
+</div>
+`;

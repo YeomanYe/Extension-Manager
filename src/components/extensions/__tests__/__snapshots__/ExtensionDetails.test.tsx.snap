@@ -1,0 +1,293 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExtensionDetails > Snapshot Tests > normal: should match snapshot with custom className 1`] = `
+<div>
+  <div
+    class="extension-details custom-class"
+  >
+    <div
+      class="details-header"
+    >
+      <div
+        class="extension-icon"
+        style="width: 48px; height: 48px;"
+      >
+        ⚡
+      </div>
+      <div
+        class="details-title"
+      >
+        <h3>
+          Test Extension
+        </h3>
+        <span
+          class="details-version"
+        >
+          v
+          1.0.0
+        </span>
+      </div>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Description
+      </h4>
+      <p>
+        A test extension description
+      </p>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Permissions
+      </h4>
+      <ul
+        class="permissions-list"
+      >
+        <li>
+          storage
+        </li>
+        <li>
+          tabs
+        </li>
+        <li>
+          cookies
+        </li>
+      </ul>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Homepage
+      </h4>
+      <a
+        href="https://example.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        https://example.com
+      </a>
+    </div>
+    <div
+      class="details-meta"
+    >
+      <div
+        class="meta-item"
+      >
+        <span
+          class="meta-label"
+        >
+          Installed
+        </span>
+        <span
+          class="meta-value"
+        >
+          2024/1/15
+        </span>
+      </div>
+      <div
+        class="meta-item"
+      >
+        <span
+          class="meta-label"
+        >
+          Updated
+        </span>
+        <span
+          class="meta-value"
+        >
+          2024/6/20
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExtensionDetails > Snapshot Tests > normal: should match snapshot with full details 1`] = `
+<div>
+  <div
+    class="extension-details "
+  >
+    <div
+      class="details-header"
+    >
+      <div
+        class="extension-icon"
+        style="width: 48px; height: 48px;"
+      >
+        ⚡
+      </div>
+      <div
+        class="details-title"
+      >
+        <h3>
+          Test Extension
+        </h3>
+        <span
+          class="details-version"
+        >
+          v
+          1.0.0
+        </span>
+      </div>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Description
+      </h4>
+      <p>
+        A test extension description
+      </p>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Permissions
+      </h4>
+      <ul
+        class="permissions-list"
+      >
+        <li>
+          storage
+        </li>
+        <li>
+          tabs
+        </li>
+        <li>
+          cookies
+        </li>
+      </ul>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Homepage
+      </h4>
+      <a
+        href="https://example.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        https://example.com
+      </a>
+    </div>
+    <div
+      class="details-meta"
+    >
+      <div
+        class="meta-item"
+      >
+        <span
+          class="meta-label"
+        >
+          Installed
+        </span>
+        <span
+          class="meta-value"
+        >
+          2024/1/15
+        </span>
+      </div>
+      <div
+        class="meta-item"
+      >
+        <span
+          class="meta-label"
+        >
+          Updated
+        </span>
+        <span
+          class="meta-value"
+        >
+          2024/6/20
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExtensionDetails > Snapshot Tests > normal: should match snapshot with minimal details 1`] = `
+<div>
+  <div
+    class="extension-details "
+  >
+    <div
+      class="details-header"
+    >
+      <div
+        class="extension-icon"
+        style="width: 48px; height: 48px;"
+      >
+        ⚡
+      </div>
+      <div
+        class="details-title"
+      >
+        <h3>
+          Minimal Extension
+        </h3>
+        <span
+          class="details-version"
+        >
+          v
+          0.5.0
+        </span>
+      </div>
+    </div>
+    <div
+      class="details-section"
+    >
+      <h4>
+        Permissions
+      </h4>
+      <p
+        class="no-permissions"
+      >
+        No special permissions
+      </p>
+    </div>
+    <div
+      class="details-meta"
+    >
+      <div
+        class="meta-item"
+      >
+        <span
+          class="meta-label"
+        >
+          Installed
+        </span>
+        <span
+          class="meta-value"
+        >
+          2026/2/17
+        </span>
+      </div>
+      <div
+        class="meta-item"
+      >
+        <span
+          class="meta-label"
+        >
+          Updated
+        </span>
+        <span
+          class="meta-value"
+        >
+          2026/2/17
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;

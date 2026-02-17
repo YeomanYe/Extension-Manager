@@ -1,0 +1,129 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TriggerHistory > Snapshot Tests > normal: should match snapshot with empty items 1`] = `
+<div>
+  <div
+    class="trigger-history empty "
+  >
+    <p>
+      No trigger history
+    </p>
+  </div>
+</div>
+`;
+
+exports[`TriggerHistory > Snapshot Tests > normal: should match snapshot with items 1`] = `
+<div>
+  <div
+    class="trigger-history "
+  >
+    <div
+      class="history-item success"
+    >
+      <div
+        class="history-icon"
+      >
+        ✓
+      </div>
+      <div
+        class="history-content"
+      >
+        <div
+          class="history-title"
+        >
+          Enabled
+          : 
+          Test Extension
+        </div>
+        <div
+          class="history-meta"
+        >
+          <span
+            class="history-rule"
+          >
+            Work Hours
+          </span>
+          <span
+            class="history-time"
+          >
+            1m ago
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="history-item success"
+    >
+      <div
+        class="history-icon"
+      >
+        ✓
+      </div>
+      <div
+        class="history-content"
+      >
+        <div
+          class="history-title"
+        >
+          Disabled
+          : 
+          Dark Reader
+        </div>
+        <div
+          class="history-meta"
+        >
+          <span
+            class="history-rule"
+          >
+            Night Mode
+          </span>
+          <span
+            class="history-time"
+          >
+            1h ago
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="history-item error"
+    >
+      <div
+        class="history-icon"
+      >
+        ✗
+      </div>
+      <div
+        class="history-content"
+      >
+        <div
+          class="history-title"
+        >
+          Enabled
+          : 
+          Failed Extension
+        </div>
+        <div
+          class="history-meta"
+        >
+          <span
+            class="history-rule"
+          >
+            Test Rule
+          </span>
+          <span
+            class="history-time"
+          >
+            2h ago
+          </span>
+        </div>
+        <div
+          class="history-error"
+        >
+          Extension not found
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

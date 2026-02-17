@@ -1,0 +1,118 @@
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+}
+
+.input-wrapper.has-error .input {
+  border-color: var(--accent-danger, #ff4757);
+}
+
+.input-error {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  font-size: 10px;
+  color: var(--accent-danger, #ff4757);
+}
+
+/* Base Input */
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-glass, rgba(20, 20, 30, 0.7));
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  border-radius: 8px;
+  color: var(--text-primary, #e8e8e8);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder {
+  color: var(--text-muted, #4a4a5a);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-primary, #00ffc8);
+  box-shadow: var(--glow-primary, 0 0 20px rgba(0, 255, 200, 0.3));
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input.has-icon {
+  padding-left: 44px;
+}
+
+.input-wrapper.has-icon {
+  position: relative;
+}
+
+.input-icon-container {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #8a8a9a);
+  pointer-events: none;
+}
+
+.input-icon-container svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Search Input */
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #8a8a9a);
+  pointer-events: none;
+}
+
+.search-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  background: var(--bg-glass, rgba(20, 20, 30, 0.7));
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color, rgba(0, 255, 200, 0.15));
+  border-radius: 8px;
+  color: var(--text-primary, #e8e8e8);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted, #4a4a5a);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary, #00ffc8);
+  box-shadow: var(--glow-primary, 0 0 20px rgba(0, 255, 200, 0.3));
+}
