@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ExtensionInfo } from '../../types';
 import { ExtensionIcon } from './ExtensionIcon';
 import { ToggleSwitch, IconButton, StatusDot } from '../ui';
@@ -11,6 +11,7 @@ export interface ExtensionCardProps {
   onUninstall?: (id: string) => void;
   onClick?: (id: string) => void;
   variant?: 'default' | 'compact';
+  isLoading?: boolean;
 }
 
 export const ExtensionCard: React.FC<ExtensionCardProps> = ({
@@ -20,10 +21,19 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = ({
   onUninstall,
   onClick,
   variant = 'default',
+  isLoading = false,
 }) => {
-  const handleToggle = useCallback(() => {
-    onToggle?.(extension.id, !extension.enabled);
-  }, [extension.id, extension.enabled, onToggle]);
+  const [isToggling, setIsToggling] = useState(false);
+
+  const handleToggle = useCallback(async () => {
+    if (isLoading || isToggling) return;
+    setIsToggling(true);
+    try {
+      await onToggle?.(extension.id, !extension.enabled);
+    } finally {
+      setIsToggling(false);
+    }
+  }, [extension.id, extension.enabled, onToggle, isLoading, isToggling]);
 
   const handleSettings = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
@@ -56,7 +66,11 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = ({
   if (variant === 'compact') {
     return (
       <div
-        className={['extension-item', extension.enabled ? '' : 'disabled'].filter(Boolean).join(' ')}
+        className={[
+          'extension-item',
+          extension.enabled ? '' : 'disabled',
+          isToggling ? 'loading' : '',
+        ].filter(Boolean).join(' ')}
         onClick={handleCardClick}
         role="button"
         tabIndex={0}
@@ -67,6 +81,7 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = ({
           active={extension.enabled}
           onChange={handleToggle}
           size="sm"
+          disabled={isLoading || isToggling}
         />
       </div>
     );
@@ -74,7 +89,11 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = ({
 
   return (
     <div
-      className={['extension-card', extension.enabled ? '' : 'disabled'].filter(Boolean).join(' ')}
+      className={[
+        'extension-card',
+        extension.enabled ? '' : 'disabled',
+        isToggling ? 'loading' : '',
+      ].filter(Boolean).join(' ')}
       onClick={handleCardClick}
       role="button"
       tabIndex={0}
@@ -88,18 +107,23 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = ({
       </div>
       <div className="extension-actions">
         <div className="quick-actions">
-          <IconButton size="sm" onClick={handleSettings} title="Settings">
-            {settingsIcon}
-          </IconButton>
-          <IconButton size="sm" variant="danger" onClick={handleUninstall} title="Uninstall">
-            {uninstallIcon}
-          </IconButton>
+          {onSettings && (
+            <IconButton size="sm" onClick={handleSettings} title="Settings" disabled={isLoading}>
+              {settingsIcon}
+            </IconButton>
+          )}
+          {onUninstall && (
+            <IconButton size="sm" variant="danger" onClick={handleUninstall} title="Uninstall" disabled={isLoading}>
+              {uninstallIcon}
+            </IconButton>
+          )}
         </div>
         <StatusDot enabled={extension.enabled} size="sm" />
         <ToggleSwitch
           active={extension.enabled}
           onChange={handleToggle}
           size="sm"
+          disabled={isLoading || isToggling}
         />
       </div>
     </div>

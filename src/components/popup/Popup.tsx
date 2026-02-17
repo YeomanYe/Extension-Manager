@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import {
   Button,
   IconButton,
@@ -36,7 +36,12 @@ export const Popup: React.FC<PopupProps> = ({
   const extensions = useExtensions();
   const groups = useGroups();
   const { domainRules, scheduleRules, toggleDomainRule, toggleScheduleRule } = useRuleStore();
-  const { toggleExtension } = useExtensionStore();
+  const { toggleExtension, uninstallExtension, fetchExtensions, isLoading, error } = useExtensionStore();
+
+  // Fetch extensions on mount
+  useEffect(() => {
+    fetchExtensions();
+  }, [fetchExtensions]);
 
   // Filter extensions by search
   const filteredExtensions = useMemo(() => {
@@ -53,14 +58,54 @@ export const Popup: React.FC<PopupProps> = ({
   const enabledExtensions = extensions.filter((e) => e.enabled).length;
   const disabledExtensions = totalExtensions - enabledExtensions;
 
-  const handleToggleExtension = useCallback((id: string, enabled: boolean) => {
-    toggleExtension(id, enabled);
-    addToast({
-      message: enabled ? 'Extension enabled' : 'Extension disabled',
-      type: 'success',
-      duration: 1500,
-    });
+  const handleToggleExtension = useCallback(async (id: string, enabled: boolean) => {
+    const success = await toggleExtension(id, enabled);
+    if (success) {
+      addToast({
+        message: enabled ? 'Extension enabled' : 'Extension disabled',
+        type: 'success',
+        duration: 1500,
+      });
+    } else {
+      addToast({
+        message: 'Failed to toggle extension',
+        type: 'error',
+        duration: 2000,
+      });
+    }
   }, [toggleExtension, addToast]);
+
+  const handleUninstallExtension = useCallback(async (id: string) => {
+    const extension = extensions.find(ext => ext.id === id);
+    const success = await uninstallExtension(id);
+    if (success) {
+      addToast({
+        message: `${extension?.name || 'Extension'} uninstalled`,
+        type: 'success',
+        duration: 1500,
+      });
+    } else {
+      addToast({
+        message: 'Failed to uninstall extension',
+        type: 'error',
+        duration: 2000,
+      });
+    }
+  }, [uninstallExtension, extensions, addToast]);
+
+  const handleExtensionSettings = useCallback((id: string) => {
+    const extension = extensions.find(ext => ext.id === id);
+    if (extension?.optionsUrl) {
+      // Open extension options page
+      window.open(extension.optionsUrl, '_blank');
+    } else {
+      addToast({
+        message: 'No settings available for this extension',
+        type: 'info',
+        duration: 1500,
+      });
+    }
+  }, [extensions, addToast]);
 
   const handleToggleGroup = useCallback((_id: string, enabled: boolean) => {
     // TODO: Connect to useGroupStore when ready
@@ -216,6 +261,9 @@ export const Popup: React.FC<PopupProps> = ({
           <ExtensionList
             extensions={filteredExtensions}
             onToggle={handleToggleExtension}
+            onSettings={handleExtensionSettings}
+            onUninstall={handleUninstallExtension}
+            isLoading={isLoading}
           />
         );
     }

@@ -102,6 +102,9 @@ export interface ExtensionInfo {
   updateTime: number;
   homepageUrl?: string;
   manifest?: Record<string, unknown>;
+  optionsUrl?: string;
+  mayDisable?: boolean;
+  mayEnable?: boolean;
 }
 
 export interface ExtensionGroup {

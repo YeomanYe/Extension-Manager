@@ -1,4 +1,5 @@
 // Extension management utilities
+export * from './chromeApi';
 
 /**
  * Generate unique ID

@@ -128,9 +128,14 @@ export const iconButtonBase = css`
   cursor: pointer;
   transition: all 0.2s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     border-color: #00ffc8;
     color: #00ffc8;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   svg {
@@ -155,9 +160,14 @@ const iconButtonSizes = {
 };
 
 const iconButtonVariants = {
-  default: css``,
+  default: css`
+    &:hover:not(:disabled) {
+      border-color: #00ffc8;
+      color: #00ffc8;
+    }
+  `,
   danger: css`
-    &:hover {
+    &:hover:not(:disabled) {
       border-color: #ff4757;
       color: #ff4757;
     }

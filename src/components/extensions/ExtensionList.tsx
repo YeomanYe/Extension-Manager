@@ -21,6 +21,7 @@ export interface ExtensionListProps {
   onUninstall?: (id: string) => void;
   onExtensionClick?: (id: string) => void;
   emptyMessage?: string;
+  isLoading?: boolean;
 }
 
 export const ExtensionList: React.FC<ExtensionListProps> = ({
@@ -30,6 +31,7 @@ export const ExtensionList: React.FC<ExtensionListProps> = ({
   onUninstall,
   onExtensionClick,
   emptyMessage = 'No extensions found',
+  isLoading = false,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -74,6 +76,7 @@ export const ExtensionList: React.FC<ExtensionListProps> = ({
               onSettings={onSettings}
               onUninstall={onUninstall}
               onClick={onExtensionClick}
+              isLoading={isLoading}
             />
           ))
         ) : (

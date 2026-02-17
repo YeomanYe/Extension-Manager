@@ -2,6 +2,13 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { ExtensionInfo } from '../types';
 import { STORAGE_KEYS } from '../constants';
+import {
+  getExtensions,
+  toggleExtension as apiToggleExtension,
+  uninstallExtension as apiUninstallExtension,
+  isChromeExtensionContext,
+} from '../utils/chromeApi';
+import { mockExtensions } from '../utils/mockData';
 
 export interface ExtensionStore {
   extensions: ExtensionInfo[];
@@ -11,32 +18,46 @@ export interface ExtensionStore {
   // Actions
   fetchExtensions: () => Promise<void>;
   setExtensions: (extensions: ExtensionInfo[]) => void;
-  toggleExtension: (id: string, enabled: boolean) => void;
+  toggleExtension: (id: string, enabled: boolean) => Promise<boolean>;
   updateExtension: (id: string, updates: Partial<ExtensionInfo>) => void;
-  uninstallExtension: (id: string) => void;
+  uninstallExtension: (id: string) => Promise<boolean>;
   addExtension: (extension: ExtensionInfo) => void;
 
   // Bulk operations
-  bulkEnable: (ids: string[]) => void;
-  bulkDisable: (ids: string[]) => void;
+  bulkEnable: (ids: string[]) => Promise<void>;
+  bulkDisable: (ids: string[]) => Promise<void>;
+
+  // Utility
+  isChromeContext: boolean;
 }
 
 export const useExtensionStore = create<ExtensionStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       extensions: [],
       isLoading: false,
       error: null,
+      isChromeContext: isChromeExtensionContext(),
 
       fetchExtensions: async () => {
         set({ isLoading: true, error: null });
         try {
-          // Simulate API call - in real implementation, use chrome.management API
-          await new Promise(resolve => setTimeout(resolve, 500));
-          // Extensions would be loaded from chrome.management.getAll()
-          set({ isLoading: false });
-        } catch {
-          set({ error: 'Failed to load extensions', isLoading: false });
+          // Call real Chrome API if in extension context
+          if (isChromeExtensionContext()) {
+            const extensions = await getExtensions();
+            set({ extensions, isLoading: false });
+          } else {
+            // Fallback for development/testing without Chrome - use mock data
+            console.warn('Not in Chrome extension context, using mock data');
+            // Add small delay to simulate API call
+            await new Promise(resolve => setTimeout(resolve, 300));
+            set({ extensions: mockExtensions, isLoading: false });
+          }
+        } catch (error) {
+          set({
+            error: error instanceof Error ? error.message : 'Failed to load extensions',
+            isLoading: false,
+          });
         }
       },
 
@@ -44,12 +65,39 @@ export const useExtensionStore = create<ExtensionStore>()(
         set({ extensions });
       },
 
-      toggleExtension: (id, enabled) => {
+      toggleExtension: async (id, enabled) => {
+        // Optimistic update
         set((state) => ({
           extensions: state.extensions.map((ext) =>
             ext.id === id ? { ...ext, enabled } : ext
           ),
         }));
+
+        try {
+          if (isChromeExtensionContext()) {
+            const success = await apiToggleExtension(id, enabled);
+            if (!success) {
+              // Rollback on failure
+              set((state) => ({
+                extensions: state.extensions.map((ext) =>
+                  ext.id === id ? { ...ext, enabled: !enabled } : ext
+                ),
+                error: 'Failed to toggle extension',
+              }));
+              return false;
+            }
+          }
+          return true;
+        } catch (error) {
+          // Rollback on error
+          set((state) => ({
+            extensions: state.extensions.map((ext) =>
+              ext.id === id ? { ...ext, enabled: !enabled } : ext
+            ),
+            error: error instanceof Error ? error.message : 'Failed to toggle extension',
+          }));
+          return false;
+        }
       },
 
       updateExtension: (id, updates) => {
@@ -60,10 +108,33 @@ export const useExtensionStore = create<ExtensionStore>()(
         }));
       },
 
-      uninstallExtension: (id) => {
+      uninstallExtension: async (id) => {
+        // Store reference for potential rollback
+        const currentExtensions = get().extensions;
+
+        // Optimistic update
         set((state) => ({
           extensions: state.extensions.filter((ext) => ext.id !== id),
         }));
+
+        try {
+          if (isChromeExtensionContext()) {
+            const success = await apiUninstallExtension(id);
+            if (!success) {
+              // Rollback on failure
+              set({ extensions: currentExtensions });
+              return false;
+            }
+          }
+          return true;
+        } catch (error) {
+          // Rollback on error
+          set({ extensions: currentExtensions });
+          set({
+            error: error instanceof Error ? error.message : 'Failed to uninstall extension',
+          });
+          return false;
+        }
       },
 
       addExtension: (extension) => {
@@ -72,20 +143,70 @@ export const useExtensionStore = create<ExtensionStore>()(
         }));
       },
 
-      bulkEnable: (ids) => {
+      bulkEnable: async (ids) => {
+        // Store reference for potential rollback
+        const previousExtensions = get().extensions;
+
+        // Optimistic update
         set((state) => ({
           extensions: state.extensions.map((ext) =>
             ids.includes(ext.id) ? { ...ext, enabled: true } : ext
           ),
         }));
+
+        try {
+          if (isChromeExtensionContext()) {
+            // Process each extension
+            for (const id of ids) {
+              const success = await apiToggleExtension(id, true);
+              if (!success) {
+                // Rollback on failure
+                set({ extensions: previousExtensions });
+                set({ error: 'Failed to enable some extensions' });
+                return;
+              }
+            }
+          }
+        } catch (error) {
+          // Rollback on error
+          set({ extensions: previousExtensions });
+          set({
+            error: error instanceof Error ? error.message : 'Failed to enable extensions',
+          });
+        }
       },
 
-      bulkDisable: (ids) => {
+      bulkDisable: async (ids) => {
+        // Store reference for potential rollback
+        const previousExtensions = get().extensions;
+
+        // Optimistic update
         set((state) => ({
           extensions: state.extensions.map((ext) =>
             ids.includes(ext.id) ? { ...ext, enabled: false } : ext
           ),
         }));
+
+        try {
+          if (isChromeExtensionContext()) {
+            // Process each extension
+            for (const id of ids) {
+              const success = await apiToggleExtension(id, false);
+              if (!success) {
+                // Rollback on failure
+                set({ extensions: previousExtensions });
+                set({ error: 'Failed to disable some extensions' });
+                return;
+              }
+            }
+          }
+        } catch (error) {
+          // Rollback on error
+          set({ extensions: previousExtensions });
+          set({
+            error: error instanceof Error ? error.message : 'Failed to disable extensions',
+          });
+        }
       },
     }),
     {
