@@ -8,11 +8,12 @@ import {
 } from './Button.styles';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'switch';
   size?: 'sm' | 'md' | 'lg';
   icon?: React.ReactNode;
   iconPosition?: 'left' | 'right';
   loading?: boolean;
+  active?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -24,27 +25,36 @@ export const Button: React.FC<ButtonProps> = ({
   loading = false,
   className,
   disabled,
+  active = false,
   ...props
 }) => {
   const variantClass = `btn-${variant}`;
   const sizeClass = `btn-${size}`;
   const loadingClass = loading ? 'btn-loading' : '';
+  const activeClass = active && variant === 'switch' ? 'active' : '';
   
   return (
     <StyledButton
       variant={variant}
       size={size}
-      className={`btn ${variantClass} ${sizeClass} ${loadingClass} ${className || ''}`.trim()}
+      active={active}
+      className={`btn ${variantClass} ${sizeClass} ${loadingClass} ${activeClass} ${className || ''}`.trim()}
       disabled={disabled || loading}
       {...props}
     >
-      {loading && <span css={spinnerStyles} className="btn-spinner" />}
-      {icon && iconPosition === 'left' && (
-        <span css={buttonIconStyles}>{icon}</span>
-      )}
-      {children}
-      {icon && iconPosition === 'right' && (
-        <span css={buttonIconStyles}>{icon}</span>
+      {variant === 'switch' ? (
+        <span className="toggle-thumb" />
+      ) : (
+        <>
+          {loading && <span css={spinnerStyles} className="btn-spinner" />}
+          {icon && iconPosition === 'left' && (
+            <span css={buttonIconStyles}>{icon}</span>
+          )}
+          {children}
+          {icon && iconPosition === 'right' && (
+            <span css={buttonIconStyles}>{icon}</span>
+          )}
+        </>
       )}
     </StyledButton>
   );

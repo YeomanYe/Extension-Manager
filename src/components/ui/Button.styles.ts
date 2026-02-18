@@ -25,16 +25,49 @@ const sizeStyles = {
   sm: css`
     padding: 6px 12px;
     font-size: 11px;
+
+    &.btn-switch {
+      width: 36px;
+      height: 20px;
+      padding: 3px;
+
+      .toggle-thumb {
+        width: 14px;
+        height: 14px;
+      }
+    }
   `,
   md: css`
     padding: 8px 14px;
     font-size: 12px;
     border-radius: 8px;
+
+    &.btn-switch {
+      width: 44px;
+      height: 24px;
+      padding: 3px;
+
+      .toggle-thumb {
+        width: 18px;
+        height: 18px;
+      }
+    }
   `,
   lg: css`
     padding: 10px 18px;
     font-size: 13px;
     border-radius: 8px;
+
+    &.btn-switch {
+      width: 52px;
+      height: 28px;
+      padding: 3px;
+
+      .toggle-thumb {
+        width: 22px;
+        height: 22px;
+      }
+    }
   `,
 };
 
@@ -77,11 +110,68 @@ const variantStyles = {
       color: #f0f0f5;
     }
   `,
+  switch: css`
+    border-radius: 999px;
+    background: rgba(0, 255, 200, 0.05);
+    border: 1px solid rgba(0, 255, 200, 0.1);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: transparent;
+    overflow: hidden;
+
+    &.active {
+      background: rgba(0, 255, 200, 0.2);
+      border-color: #00ffc8;
+      justify-content: flex-end;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: rgba(0, 255, 200, 0.3);
+      background: rgba(0, 255, 200, 0.1);
+    }
+
+    &:focus {
+      outline: 2px solid #00ffc8;
+      outline-offset: 2px;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .toggle-thumb {
+      position: relative;
+      border-radius: 50%;
+      background: #4a4a5a;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    &.active .toggle-thumb {
+      background: #00ffc8;
+      box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+    }
+
+    &:hover:not(:disabled) .toggle-thumb {
+      background: #8888a0;
+    }
+  `,
 };
 
 interface StyledButtonProps {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'switch';
   size?: 'sm' | 'md' | 'lg';
+  active?: boolean;
 }
 
 export const StyledButton = styled.button<StyledButtonProps>`

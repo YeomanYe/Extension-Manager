@@ -82,6 +82,98 @@
   color: var(--text-primary);
 }
 
+/* Switch Button */
+.btn-switch {
+  border-radius: 999px;
+  background: rgba(0, 255, 200, 0.05);
+  border: 1px solid rgba(0, 255, 200, 0.1);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: transparent;
+  overflow: hidden;
+}
+
+.btn-switch.active {
+  background: rgba(0, 255, 200, 0.2);
+  border-color: var(--accent-primary);
+  justify-content: flex-end;
+}
+
+.btn-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-switch:hover:not(:disabled) {
+  border-color: rgba(0, 255, 200, 0.3);
+  background: rgba(0, 255, 200, 0.1);
+}
+
+.btn-switch:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.btn-switch:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.btn-switch .toggle-thumb {
+  position: relative;
+  border-radius: 50%;
+  background: var(--text-muted, #4a4a5a);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-switch.active .toggle-thumb {
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+}
+
+.btn-switch:hover:not(:disabled) .toggle-thumb {
+  background: var(--text-secondary, #8888a0);
+}
+
+/* Switch Sizes */
+.btn-switch.btn-sm {
+  width: 36px;
+  height: 20px;
+  padding: 3px;
+}
+
+.btn-switch.btn-sm .toggle-thumb {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-switch.btn-md {
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+}
+
+.btn-switch.btn-md .toggle-thumb {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-switch.btn-lg {
+  width: 52px;
+  height: 28px;
+  padding: 3px;
+}
+
+.btn-switch.btn-lg .toggle-thumb {
+  width: 22px;
+  height: 22px;
+}
+
 /* Icon Button */
 .icon-btn {
   display: inline-flex;
