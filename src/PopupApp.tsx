@@ -200,13 +200,15 @@ export const PopupApp: React.FC = () => {
             {filteredExtensions.map((ext) => (
               <div key={ext.id} className="popup-ext-card">
                 <div className="popup-ext-card-header">
-                  <div className="popup-ext-card-icon">{logoIcon}</div>
-                  <div className="popup-ext-card-info">
-                    <div className="popup-ext-card-name">{ext.name}</div>
-                    <div className="popup-ext-card-meta">v{ext.version} · {ext.enabled ? 'Enabled' : 'Disabled'}</div>
+                  <div className="popup-ext-card-top">
+                    <div className="popup-ext-card-icon">{logoIcon}</div>
+                    <div className="popup-ext-card-info">
+                      <div className="popup-ext-card-name">{ext.name}</div>
+                      <div className="popup-ext-card-meta">v{ext.version} · {ext.enabled ? 'Enabled' : 'Disabled'}</div>
+                    </div>
                   </div>
+                  <div className="popup-ext-card-desc">{ext.description}</div>
                 </div>
-                <div className="popup-ext-card-desc">{ext.description}</div>
                 <ToggleSwitch
                   active={ext.enabled}
                   size="sm"

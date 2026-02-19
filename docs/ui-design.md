@@ -550,36 +550,56 @@ interface ExtensionListProps {
 
 ```
 ┌─────────────────────────────────────────────┐
-│ ┌─────┐                                    │
-│ │ ⚡  │ React Developer Tools               │
-│ └─────┘ v2.14.0 · By React Team           │
-│         Access to browser tabs, activeTab   │
-│                           [✓ Enable]        │
+│ ┌─────┐ React Developer Tools          [✓] │
+│ │ ⚡  │ v2.14.0 · Enabled                   │
+│ └─────┘ Access to browser tabs, activeTab   │
 ├─────────────────────────────────────────────┤
-│ ┌─────┐                                    │
-│ │ 🐱  │ GitHub Copilot                     │
-│ └─────┘ v1.234.0 · By GitHub              │
-│         AI pair programmer                  │
-│                           [✓ Enable]        │
+│ ┌─────┐ GitHub Copilot                 [✓] │
+│ │ 🐱  │ v1.234.0 · Enabled                  │
+│ └─────┘ AI pair programmer                  │
 └─────────────────────────────────────────────┘
 ```
 
+**布局结构：**
+```html
+<div class="popup-ext-card">
+  <div class="popup-ext-card-header">
+    <div class="popup-ext-card-top">
+      <div class="popup-ext-card-icon">{icon}</div>
+      <div class="popup-ext-card-info">
+        <div class="popup-ext-card-name">{name}</div>
+        <div class="popup-ext-card-meta">v{version} · {status}</div>
+      </div>
+    </div>
+    <div class="popup-ext-card-desc">{description}</div>
+  </div>
+  <ToggleSwitch active={enabled} size="sm" />
+</div>
+```
+
 **特点：**
-- 显示详细信息（版本、作者、权限描述）
+- 显示详细信息（版本、状态、描述）
+- 描述内容显示在扩展信息下面
+- 开关按钮在右侧且垂直居中对齐
 - 适合需要了解扩展详情的场景
 - 适合管理页面
 
 **规格：**
-- 卡片高度：固定 100px
-- 图标尺寸：40px × 40px
-- 内边距：16px
-- 标题字号：14px（加粗）
-- 副文字号：12px（灰色）
+- 卡片高度：自适应（根据内容）
+- 内边距：10px
+- 图标尺寸：28px × 28px
+- 标题字号：11px（加粗）
+- 版本/状态字号：9px（灰色）
+- 描述字号：10px（灰色）
+- 开关尺寸：small（36px × 20px）
+- 间距：图标与信息 8px，信息与开关 10px
 
 ```typescript
 interface CardViewProps {
   variant: 'card';
   showActions?: boolean;
+  showToggle?: boolean;     // 显示/隐藏开关（默认 true）
+  showDescription?: boolean; // 显示/隐藏描述（默认 true）
 }
 ```
 
@@ -650,3 +670,38 @@ interface ExtensionSelectItemProps {
 ### 组件库参考
 - **shadcn/ui** - 基础组件设计参考
 - **Radix UI** - 无头组件实现参考
+
+## 变更记录
+
+### 2026-02-18
+
+**1. Button 组件更新**
+- 添加了 `switch` 变体，使其与 ToggleSwitch 组件外观一致
+- 支持 `active` 属性控制开关状态
+- 实现了与 ToggleSwitch 相同的视觉效果，包括发光效果和过渡动画
+
+**2. 卡片布局优化**
+- 调整了 `popup-ext-card` 布局，使用 flex 布局
+- 描述内容 `popup-ext-card-desc` 现在显示在扩展信息下面
+- 开关按钮 `ToggleSwitch` 在右侧且垂直居中对齐
+- 优化了内部布局结构，添加了 `popup-ext-card-top` 类
+
+**3. 紧凑网格布局更新**
+- 修改了 `popup-content-compact-grid`，将 grid 布局改为 flex 布局
+- 使用 `flex-direction: row` 和 `flex-wrap: wrap` 实现水平排列
+- 保持了原有的 `gap: 6px` 间距设置
+
+**4. Popup 高度固定**
+- 将 `popup-content` 的 `max-height: 280px` 改为 `height: 280px`
+- 固定了 popup 的高度，使其更加稳定
+
+### 设计原则
+- **一致性**：确保所有组件的视觉效果一致
+- **灵活性**：使用 flex 布局提高布局的灵活性
+- **稳定性**：固定关键元素的尺寸，提高界面稳定性
+- **可维护性**：保持代码结构清晰，易于维护
+
+### 后续规划
+- 定期更新文档，确保与实际实现一致
+- 每次UI改动后及时更新相关文档
+- 保持设计规范的统一性和完整性
